@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript if 문 (조건문)</title>
+  </head>
+  <body>
+    <script>
+      // if 문: 주어진 조건식(conditional expression)이 참(true)으로 평가될 때 코드 블록을 실행합니다.
+
+      // 1. 기본 if 문
+      console.log("--- 기본 if 문 ---");
+      const isRaining = true;
+
+      if (isRaining) {
+        console.log("우산을 챙기세요.");
+      }
+
+      // 2. if...else 문
+      console.log("\n--- if...else 문 ---");
+      const age = 20;
+
+      if (age >= 19) {
+        console.log("성인입니다.");
+      } else {
+        console.log("미성년자입니다.");
+      }
+
+      // 3. if...else if...else 문
+      // 여러 조건을 순차적으로 확인할 수 있습니다.
+      console.log("\n--- if...else if...else 문 ---");
+      const score = 85;
+
+      if (score >= 90) {
+        console.log("A 학점입니다.");
+      } else if (score >= 80) {
+        console.log("B 학점입니다."); // score가 85이므로 이 블록이 실행됩니다.
+      } else if (score >= 70) {
+        console.log("C 학점입니다.");
+      } else {
+        console.log("D 학점 이하입니다.");
+      }
+
+      // 4. 중첩 if 문
+      console.log("\n--- 중첩 if 문 ---");
+      const isLoggedIn = true;
+      const isAdmin = false;
+
+      if (isLoggedIn) {
+        console.log("로그인 되었습니다.");
+        if (isAdmin) {
+          console.log("관리자 계정입니다.");
+        } else {
+          console.log("일반 사용자 계정입니다.");
+        }
+      } else {
+        console.log("로그인이 필요합니다.");
+      }
+
+      // 5. Truthy/Falsy 값을 이용한 조건 확인
+      // if 문은 조건식의 값을 boolean으로 변환하여 평가합니다.
+      console.log("\n--- Truthy/Falsy 활용 ---");
+      let user = "홍길동";
+
+      if (user) {
+        // '홍길동'은 Truthy 값이므로 true로 평가됨
+        console.log(`안녕하세요, ${user}님!`);
+      }
+
+      user = ""; // 빈 문자열은 Falsy 값이므로 false로 평가됨
+      if (user) {
+        console.log("이 메시지는 출력되지 않습니다.");
+      } else {
+        console.log("사용자 이름이 비어있습니다.");
+      }
+
+      // 6. 삼항 조건 연산자 (Ternary Operator)
+      // 간단한 if...else 문을 한 줄로 표현할 수 있는 유용한 구문입니다.
+      // 형식: 조건 ? 참일_때_값 : 거짓일_때_값
+      console.log("\n--- 삼항 조건 연산자 ---");
+      const temperature = 15;
+      const message =
+        temperature >= 20 ? "날씨가 따뜻합니다." : "날씨가 쌀쌀합니다.";
+      console.log(message);
+
+      // 7. switch 문
+      // 하나의 표현식을 평가하여 그 값과 일치하는 case 문의 코드 블록을 실행합니다.
+      // if...else if...else 문을 대체하여 코드를 더 간결하게 만들 수 있을 때 유용합니다.
+      console.log("\n--- switch 문 ---");
+      const fruit = "사과";
+
+      switch (fruit) {
+        case "사과":
+          console.log("사과는 1000원 입니다.");
+          break; // break를 만나면 switch 문을 빠져나갑니다.
+        case "바나나":
+          console.log("바나나는 1500원 입니다.");
+          break;
+        case "체리":
+        case "딸기": // 의도적인 fall-through: '체리'와 '딸기'는 같은 코드를 실행합니다.
+          console.log("체리와 딸기는 2000원 입니다.");
+          break;
+        default: // 일치하는 case가 없을 때 실행됩니다.
+          console.log("해당 과일은 판매하지 않습니다.");
+          break;
+      }
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 기본 if 문
+      console.log("\n문제 1: 기본 if 문");
+      const hasTicket = true;
+
+      if (hasTicket) {
+        console.log("입장 가능합니다.");
+      }
+
+      // 문제 2: if-else 문
+      console.log("\n문제 2: if-else 문");
+      const userAge = 17;
+
+      if (userAge >= 18) {
+        console.log("성인입니다.");
+      } else {
+        console.log("미성년자입니다.");
+      }
+
+      // 문제 3: if-else if-else 문 - 학점 계산
+      console.log("\n문제 3: 학점 계산");
+      const testScore = 92;
+      let grade;
+
+      if (testScore >= 90) {
+        grade = "A";
+      } else if (testScore >= 80) {
+        grade = "B";
+      } else if (testScore >= 70) {
+        grade = "C";
+      } else if (testScore >= 60) {
+        grade = "D";
+      } else {
+        grade = "F";
+      }
+
+      console.log(`점수 ${testScore}점 → 학점: ${grade}`);
+
+      // 문제 4: 논리 연산자와 조건문
+      console.log("\n문제 4: 논리 연산자");
+      const myAge = 22;
+      const hasDriverLicense = true;
+
+      if (myAge >= 18 && hasDriverLicense) {
+        console.log("운전 가능합니다.");
+      } else {
+        console.log("운전 불가합니다.");
+      }
+
+      const isWeekend = false;
+      const isHoliday = true;
+
+      if (isWeekend || isHoliday) {
+        console.log("휴일입니다.");
+      } else {
+        console.log("평일입니다.");
+      }
+
+      // 문제 5: 중첩 if 문
+      console.log("\n문제 5: 중첩 if 문");
+      const loggedIn = true;
+      const userRole = "admin";
+
+      if (loggedIn) {
+        if (userRole === "admin") {
+          console.log("관리자 페이지 접근 가능");
+        } else if (userRole === "user") {
+          console.log("일반 사용자 페이지 접근 가능");
+        } else {
+          console.log("권한이 없습니다.");
+        }
+      } else {
+        console.log("로그인이 필요합니다.");
+      }
+
+      // 문제 6: Falsy 값 체크
+      console.log("\n문제 6: Falsy 값 체크");
+      const username = "";
+      const userCount = 0;
+      const userData = null;
+
+      if (username) {
+        console.log("사용자명:", username);
+      } else {
+        console.log("사용자명이 없습니다."); // 실행됨 (빈 문자열은 falsy)
+      }
+
+      if (userCount) {
+        console.log("사용자 수:", userCount);
+      } else {
+        console.log("사용자가 없습니다."); // 실행됨 (0은 falsy)
+      }
+
+      if (userData) {
+        console.log("데이터:", userData);
+      } else {
+        console.log("데이터가 없습니다."); // 실행됨 (null은 falsy)
+      }
+
+      // 문제 7: 삼항 연산자
+      console.log("\n문제 7: 삼항 연산자");
+      const memberAge = 65;
+      const ticketPrice = memberAge >= 65 ? 5000 : 10000;
+      console.log(`나이 ${memberAge}세 → 티켓 가격: ${ticketPrice}원`);
+
+      // 중첩 삼항 연산자 (비권장)
+      const studentScore = 75;
+      const result =
+        studentScore >= 80
+          ? "우수"
+          : studentScore >= 60
+          ? "보통"
+          : "미흡";
+      console.log(`점수 ${studentScore} → ${result}`);
+
+      // 문제 8: switch 문 - 요일
+      console.log("\n문제 8: switch 문 - 요일");
+      const day = 3;
+      let dayName;
+
+      switch (day) {
+        case 0:
+          dayName = "일요일";
+          break;
+        case 1:
+          dayName = "월요일";
+          break;
+        case 2:
+          dayName = "화요일";
+          break;
+        case 3:
+          dayName = "수요일";
+          break;
+        case 4:
+          dayName = "목요일";
+          break;
+        case 5:
+          dayName = "금요일";
+          break;
+        case 6:
+          dayName = "토요일";
+          break;
+        default:
+          dayName = "잘못된 요일";
+      }
+
+      console.log(`${day} → ${dayName}`);
+
+      // 문제 9: switch 문 - fall-through
+      console.log("\n문제 9: switch fall-through");
+      const month = 2;
+      let days;
+
+      switch (month) {
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+          days = 31;
+          break;
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+          days = 30;
+          break;
+        case 2:
+          days = 28; // 윤년 고려 안 함
+          break;
+        default:
+          days = 0;
+      }
+
+      console.log(`${month}월은 ${days}일까지 있습니다.`);
+
+      // 문제 10: 실전 예제 - 로그인 검증
+      console.log("\n문제 10: 로그인 검증");
+
+      function validateLogin(id, password) {
+        const correctId = "admin";
+        const correctPassword = "1234";
+
+        if (!id) {
+          console.log("아이디를 입력하세요.");
+          return false;
+        }
+
+        if (!password) {
+          console.log("비밀번호를 입력하세요.");
+          return false;
+        }
+
+        if (id !== correctId) {
+          console.log("아이디가 일치하지 않습니다.");
+          return false;
+        }
+
+        if (password !== correctPassword) {
+          console.log("비밀번호가 일치하지 않습니다.");
+          return false;
+        }
+
+        console.log("로그인 성공!");
+        return true;
+      }
+
+      validateLogin("", "1234"); // 아이디 미입력
+      validateLogin("admin", ""); // 비밀번호 미입력
+      validateLogin("user", "1234"); // 아이디 불일치
+      validateLogin("admin", "5678"); // 비밀번호 불일치
+      validateLogin("admin", "1234"); // 성공
+
+      // 문제 11: 실전 예제 - 할인 계산
+      console.log("\n문제 11: 할인 계산");
+
+      function calculateDiscount(price, isMember, couponType) {
+        let discount = 0;
+
+        // 회원 할인 10%
+        if (isMember) {
+          discount += price * 0.1;
+        }
+
+        // 쿠폰 할인
+        if (couponType === "gold") {
+          discount += 5000;
+        } else if (couponType === "silver") {
+          discount += 3000;
+        } else if (couponType === "bronze") {
+          discount += 1000;
+        }
+
+        const finalPrice = price - discount;
+        console.log(`원가: ${price}원`);
+        console.log(`할인: ${discount}원`);
+        console.log(`최종: ${finalPrice}원`);
+
+        return finalPrice;
+      }
+
+      calculateDiscount(50000, true, "gold");
+      calculateDiscount(30000, false, "silver");
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. if 문:
+       *    if (조건) { 참일 때 }
+       *
+       * 2. if-else 문:
+       *    if (조건) { 참일 때 } else { 거짓일 때 }
+       *
+       * 3. if-else if-else 문:
+       *    여러 조건을 순차적으로 확인
+       *
+       * 4. 중첩 if 문:
+       *    if 안에 if (깊이 주의)
+       *
+       * 5. 논리 연산자:
+       *    - && (AND): 모두 true
+       *    - || (OR): 하나만 true
+       *    - ! (NOT): 반전
+       *
+       * 6. Truthy/Falsy:
+       *    - Falsy: false, 0, "", null, undefined, NaN
+       *    - Truthy: Falsy가 아닌 모든 값
+       *
+       * 7. 삼항 연산자:
+       *    조건 ? 참 : 거짓
+       *    (간단한 경우에만 사용 권장)
+       *
+       * 8. switch 문:
+       *    - case로 값 비교
+       *    - break 필수 (fall-through 의도가 아니면)
+       *    - default는 선택사항
+       *
+       * 9. 활용:
+       *    - 유효성 검사
+       *    - 권한 체크
+       *    - 상태 분기
+       *    - 조건부 실행
+       */
+    </script>
+  </body>
+</html>

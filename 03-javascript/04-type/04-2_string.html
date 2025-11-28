@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript String 타입과 메소드</title>
+  </head>
+  <body>
+    <script>
+      // String: 텍스트 데이터를 나타내는 원시 타입
+
+      // 1. 문자열 선언
+      const str1 = "Hello, World!"; // 작은따옴표
+      const str2 = "JavaScript"; // 큰따옴표
+      const str3 = `Template Literal`; // 백틱 (ES6+)
+
+      console.log("--- 문자열 선언 ---");
+      console.log(str1);
+      console.log(str2);
+      console.log(str3);
+
+      // 2. 주요 속성 및 메소드
+      console.log("\n--- 주요 속성 및 메소드 ---");
+      const text = "  Hello, JavaScript World!  ";
+      console.log(`원본 텍스트: "${text}"`);
+
+      // length: 문자열 길이
+      console.log(`length: ${text.length}`);
+
+      // [index]: 특정 인덱스의 문자에 접근 (배열처럼)
+      console.log(`[0]: ${text[2]}`); // 공백도 문자로 취급
+
+      // toUpperCase() / toLowerCase(): 대소문자 변환
+      console.log(`toUpperCase(): ${text.toUpperCase()}`);
+      console.log(`toLowerCase(): ${text.toLowerCase()}`);
+
+      // trim(): 양쪽 끝의 공백 제거
+      const trimmedText = text.trim();
+      console.log(`trim(): "${trimmedText}"`);
+
+      // indexOf(searchValue): 특정 문자열의 시작 인덱스를 반환 (없으면 -1)
+      console.log(`indexOf('Java'): ${trimmedText.indexOf("Java")}`); // 7
+      console.log(`indexOf('Python'): ${trimmedText.indexOf("Python")}`); // -1
+
+      // includes(searchValue): 특정 문자열 포함 여부를 boolean으로 반환 (ES6+)
+      console.log(`includes('Script'): ${trimmedText.includes("Script")}`); // true
+
+      // startsWith(searchValue) / endsWith(searchValue): 특정 문자열로 시작/끝나는지 여부 (ES6+)
+      console.log(`startsWith('Hello'): ${trimmedText.startsWith("Hello")}`); // true
+      console.log(`endsWith('!'): ${trimmedText.endsWith("!")}`); // true
+
+      // slice(startIndex, endIndex): 문자열 자르기 (endIndex는 포함하지 않음)
+      console.log(`slice(7, 17): ${trimmedText.slice(7, 17)}`); // 'JavaScript'
+      console.log(`slice(7): ${trimmedText.slice(7)}`); // 'JavaScript World!'
+      console.log(`slice(-6): ${trimmedText.slice(-6)}`); // 'World!' (뒤에서부터)
+
+      // substring(startIndex, endIndex): slice와 유사하지만, 음수 인수를 0으로 취급
+      console.log(`substring(7, 17): ${trimmedText.substring(7, 17)}`); // 'JavaScript'
+
+      // replace(searchValue, newValue): 특정 문자열을 다른 문자열로 교체 (첫 번째 일치 항목만)
+      const replacedText = trimmedText.replace("JavaScript", "JS");
+      console.log(`replace('JavaScript', 'JS'): "${replacedText}"`);
+
+      // replaceAll(searchValue, newValue): 모든 일치 항목을 교체 (ES2021+)
+      const textWithDuplicates = "hello-hello-world";
+      console.log(
+        `replaceAll('hello', 'hi'): "${textWithDuplicates.replaceAll(
+          "hello",
+          "hi"
+        )}"`
+      );
+
+      // split(separator): 문자열을 구분자(separator) 기준으로 나누어 배열로 반환
+      const fruits = "사과,바나나,딸기,오렌지";
+      const fruitArray = fruits.split(",");
+      console.log(`split(','):`, fruitArray);
+      console.log(`fruitArray[1]: ${fruitArray[1]}`); // '바나나'
+
+      // concat(string2, ...): 두 개 이상의 문자열을 합침
+      const hello = "Hello, ";
+      const world = "World!";
+      console.log(`concat(): ${hello.concat(world, " Have a nice day!")}`);
+      // + 연산자를 사용하는 것이 더 일반적입니다.
+      console.log("+ 연산자:", hello + world + " Have a nice day!");
+
+      // padStart(targetLength, padString) / padEnd(): 문자열 길이를 맞추기 위해 앞/뒤를 채움 (ES2017+)
+      const number = "123";
+      console.log(`padStart(5, '0'): ${number.padStart(5, "0")}`); // '00123'
+      console.log(`padEnd(5, '*'): ${number.padEnd(5, "*")}`); // '123**'
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 문자열 길이와 인덱스 접근
+      console.log("\n문제 1: 문자열 길이와 인덱스");
+      const message = "JavaScript";
+
+      console.log("문자열:", message);
+      console.log("길이:", message.length); // 10
+      console.log("첫 글자:", message[0]); // 'J'
+      console.log("마지막 글자:", message[message.length - 1]); // 't'
+      console.log("중간 글자:", message[4]); // 'S'
+
+      // 문제 2: 대소문자 변환
+      console.log("\n문제 2: 대소문자 변환");
+      const mixedCase = "Hello World";
+
+      console.log("원본:", mixedCase);
+      console.log("대문자:", mixedCase.toUpperCase());
+      console.log("소문자:", mixedCase.toLowerCase());
+
+      // 첫 글자만 대문자로 (capitalize)
+      const lowercase = "javascript";
+      const capitalized = lowercase[0].toUpperCase() + lowercase.slice(1);
+      console.log("Capitalize:", capitalized); // "Javascript"
+
+      // 문제 3: 문자열 검색
+      console.log("\n문제 3: 문자열 검색");
+      const sentence = "JavaScript는 재미있는 언어입니다";
+
+      console.log("문장:", sentence);
+      console.log('indexOf("재미"):', sentence.indexOf("재미")); // 10
+      console.log('indexOf("Python"):', sentence.indexOf("Python")); // -1
+      console.log('includes("JavaScript"):', sentence.includes("JavaScript")); // true
+      console.log('startsWith("Java"):', sentence.startsWith("Java")); // true
+      console.log('endsWith("다"):', sentence.endsWith("다")); // true
+
+      // 문제 4: 문자열 자르기
+      console.log("\n문제 4: 문자열 자르기");
+      const fullText = "Hello, JavaScript World!";
+
+      console.log("원본:", fullText);
+      console.log("slice(0, 5):", fullText.slice(0, 5)); // "Hello"
+      console.log("slice(7, 17):", fullText.slice(7, 17)); // "JavaScript"
+      console.log("slice(7):", fullText.slice(7)); // "JavaScript World!"
+      console.log("slice(-6):", fullText.slice(-6)); // "World!"
+
+      // 문제 5: 문자열 교체
+      console.log("\n문제 5: 문자열 교체");
+      const original = "I love Python. Python is great!";
+
+      console.log("원본:", original);
+      console.log(
+        'replace("Python", "JavaScript"):',
+        original.replace("Python", "JavaScript")
+      ); // 첫 번째만
+      console.log(
+        'replaceAll("Python", "JavaScript"):',
+        original.replaceAll("Python", "JavaScript")
+      ); // 모두
+
+      // 문제 6: 문자열 분리와 결합
+      console.log("\n문제 6: 문자열 분리와 결합");
+
+      // split: 문자열 → 배열
+      const csv = "사과,바나나,딸기,오렌지,포도";
+      const _fruits = csv.split(",");
+      console.log("CSV:", csv);
+      console.log("배열:", _fruits);
+
+      // join: 배열 → 문자열 (Array 메소드)
+      const joined = _fruits.join(" / ");
+      console.log("결합:", joined);
+
+      // 문제 7: 공백 제거
+      console.log("\n문제 7: 공백 제거");
+      const messy = "   Hello World   ";
+
+      console.log(`원본: "${messy}"`);
+      console.log(`trim(): "${messy.trim()}"`); // 양쪽
+      console.log(`trimStart(): "${messy.trimStart()}"`); // 왼쪽만
+      console.log(`trimEnd(): "${messy.trimEnd()}"`); // 오른쪽만
+
+      // 문제 8: 문자열 패딩
+      console.log("\n문제 8: 문자열 패딩");
+
+      // 카드 번호 마스킹
+      const cardLast4 = "1234";
+      const maskedCard = cardLast4.padStart(16, "*");
+      console.log("카드 번호:", maskedCard); // "************1234"
+
+      // 시간 포맷
+      const hour = "9";
+      const minute = "5";
+      const formattedTime = `${hour.padStart(2, "0")}:${minute.padStart(
+        2,
+        "0"
+      )}`;
+      console.log("시간:", formattedTime); // "09:05"
+
+      // 문제 9: 실전 예제 - 이메일 검증
+      console.log("\n문제 9: 이메일 검증");
+
+      function validateEmail(email) {
+        // 간단한 검증
+        const hasAt = email.includes("@");
+        const hasDot = email.includes(".");
+        const atIndex = email.indexOf("@");
+        const lastDotIndex = email.lastIndexOf(".");
+
+        const isValid = hasAt && hasDot && atIndex < lastDotIndex;
+
+        console.log(`이메일: ${email}`);
+        console.log(`@ 포함: ${hasAt}`);
+        console.log(`. 포함: ${hasDot}`);
+        console.log(`유효: ${isValid}`);
+
+        return isValid;
+      }
+
+      validateEmail("user@example.com"); // true
+      validateEmail("invalid-email"); // false
+
+      // 문제 10: 실전 예제 - URL 파싱
+      console.log("\n문제 10: URL 파싱");
+      const url = "https://www.example.com/products?id=123&category=books";
+
+      console.log("URL:", url);
+      console.log("프로토콜:", url.slice(0, url.indexOf(":"))); // "https"
+
+      // 도메인 추출
+      const domainStart = url.indexOf("//") + 2;
+      const domainEnd = url.indexOf("/", domainStart);
+      const domain = url.slice(domainStart, domainEnd);
+      console.log("도메인:", domain); // "www.example.com"
+
+      // 쿼리 스트링 추출
+      const queryStart = url.indexOf("?") + 1;
+      const queryString = url.slice(queryStart);
+      console.log("쿼리:", queryString); // "id=123&category=books"
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 기본 속성:
+       *    - length: 문자열 길이
+       *    - [index]: 특정 위치 문자 접근
+       *
+       * 2. 대소문자 변환:
+       *    - toUpperCase(), toLowerCase()
+       *
+       * 3. 검색 메소드:
+       *    - indexOf(): 위치 반환 (없으면 -1)
+       *    - includes(): 포함 여부 (boolean)
+       *    - startsWith(), endsWith(): 시작/끝 확인
+       *
+       * 4. 자르기:
+       *    - slice(start, end): 부분 문자열
+       *    - substring(start, end): slice와 유사
+       *
+       * 5. 수정:
+       *    - replace(): 첫 번째 일치 교체
+       *    - replaceAll(): 모든 일치 교체
+       *    - trim(): 공백 제거
+       *
+       * 6. 변환:
+       *    - split(): 문자열 → 배열
+       *    - concat(): 문자열 결합
+       *
+       * 7. 패딩:
+       *    - padStart(), padEnd(): 길이 맞추기
+       *
+       * 8. 주의사항:
+       *    - 문자열은 불변(immutable)
+       *    - 메소드는 새 문자열 반환
+       *    - 원본은 변경되지 않음
+       */
+    </script>
+  </body>
+</html>

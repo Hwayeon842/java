@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 연산자</title>
+  </head>
+  <body>
+    <script>
+      // 1. 산술 연산자 (Arithmetic Operators)
+      console.log("--- 산술 연산자 ---");
+      let a = 10;
+      let b = 4;
+
+      console.log(`a + b = ${a + b}`); // 14 (덧셈)
+      console.log(`a - b = ${a - b}`); // 6 (뺄셈)
+      console.log(`a * b = ${a * b}`); // 40 (곱셈)
+      console.log(`a / b = ${a / b}`); // 2.5 (나눗셈)
+      console.log(`a % b = ${a % b}`); // 2 (나머지)
+      console.log(`a ** b = ${a ** b}`); // 10000 (거듭제곱, ES7)
+
+      let c = 5;
+      c++; // c = c + 1
+      console.log(`c++ = ${c}`); // 6 (증감)
+
+      c--; // c = c - 1
+      console.log(`c-- = ${c}`); // 5 (감소)
+
+      // 2. 비교 연산자 (Comparison Operators)
+      console.log("\n--- 비교 연산자 ---");
+      let x = 5;
+      let y = "5";
+
+      // 동등 연산자 (==): 값만 비교 (타입 변환을 수행함)
+      console.log(`x == y : ${x == y}`); // true
+
+      // 일치 연산자 (===): 값과 타입을 모두 비교 (엄격한 비교)
+      console.log(`x === y : ${x === y}`); // false
+
+      // 부동등 연산자 (!=): 값이 다른지 비교
+      console.log(`x != y : ${x != y}`); // false
+
+      // 불일치 연산자 (!==): 값 또는 타입이 다른지 비교
+      console.log(`x !== y : ${x !== y}`); // true
+
+      console.log(`10 > 5 : ${10 > 5}`); // true (크다)
+      console.log(`10 < 5 : ${10 < 5}`); // false (작다)
+      console.log(`10 >= 10 : ${10 >= 10}`); // true (크거나 같다)
+      console.log(`10 <= 5 : ${10 <= 5}`); // false (작거나 같다)
+
+      // 3. 논리 연산자 (Logical Operators)
+      console.log("\n--- 논리 연산자 ---");
+
+      // && (AND): 두 피연산자가 모두 true일 때 true를 반환
+      console.log(`true && true : ${true && true}`); // true
+      console.log(`true && false : ${true && false}`); // false
+      console.log(`false && false : ${false && false}`); // false
+
+      // || (OR): 두 피연산자 중 하나라도 true일 때 true를 반환
+      console.log(`true || true : ${true || true}`); // true
+      console.log(`true || false : ${true || false}`); // true
+      console.log(`false || false : ${false || false}`); // false
+
+      // ! (NOT): 피연산자의 boolean 값을 반전
+      console.log(`!true : ${!true}`); // false
+      console.log(`!false : ${!false}`); // true
+      console.log(`!0 : ${!0}`); // true (0은 falsy 값이므로)
+      console.log(`!'Hello' : ${!"Hello"}`); // false (빈 문자열이 아닌 문자열은 truthy 값이므로)
+
+      // 단축 평가 (Short-circuit evaluation)
+      // &&: 앞의 값이 false이면 뒤의 값은 평가하지 않음
+      let resultAnd = false && console.log("이 메시지는 보이지 않습니다.");
+
+      // ||: 앞의 값이 true이면 뒤의 값은 평가하지 않음
+      let resultOr = true || console.log("이 메시지도 보이지 않습니다.");
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 산술 연산자 - 기본 계산
+      console.log("\n문제 1: 산술 연산자");
+      let num1 = 15;
+      let num2 = 4;
+
+      let sum = num1 + num2;
+      let difference = num1 - num2;
+      let product = num1 * num2;
+      let quotient = num1 / num2;
+      let remainder = num1 % num2;
+      let power = num1 ** 2;
+
+      console.log(`${num1} + ${num2} = ${sum}`); // 19
+      console.log(`${num1} - ${num2} = ${difference}`); // 11
+      console.log(`${num1} * ${num2} = ${product}`); // 60
+      console.log(`${num1} / ${num2} = ${quotient}`); // 3.75
+      console.log(`${num1} % ${num2} = ${remainder}`); // 3
+      console.log(`${num1}의 제곱 = ${power}`); // 225
+
+      // 문제 2: 증감 연산자
+      console.log("\n문제 2: 증감 연산자");
+      let count = 10;
+
+      console.log("초기값:", count); // 10
+      console.log("count++:", count++); // 10 (후위 증가: 출력 후 증가)
+      console.log("현재값:", count); // 11
+      console.log("++count:", ++count); // 12 (전위 증가: 증가 후 출력)
+      console.log("count--:", count--); // 12 (후위 감소: 출력 후 감소)
+      console.log("현재값:", count); // 11
+
+      // 문제 3: 비교 연산자 - == vs ===
+      console.log("\n문제 3: 동등 vs 일치 연산자");
+      let value1 = 100;
+      let value2 = "100";
+
+      console.log(`${value1} == ${value2}:`, value1 == value2); // true (타입 변환)
+      console.log(`${value1} === ${value2}:`, value1 === value2); // false (엄격 비교)
+      console.log(`typeof ${value1}:`, typeof value1); // number
+      console.log(`typeof ${value2}:`, typeof value2); // string
+
+      // 권장: 항상 === 사용하여 타입까지 정확하게 비교
+
+      // 문제 4: 논리 연산자 - AND (&&)
+      console.log("\n문제 4: 논리 AND 연산자");
+      let age = 25;
+      let hasLicense = true;
+
+      let canDrive = age >= 18 && hasLicense;
+      console.log(`나이: ${age}, 면허: ${hasLicense}`);
+      console.log(`운전 가능 여부: ${canDrive}`); // true
+
+      // 다양한 조건
+      console.log(`20 > 10 && 30 > 20:`, 20 > 10 && 30 > 20); // true
+      console.log(`20 > 10 && 30 < 20:`, 20 > 10 && 30 < 20); // false
+
+      // 문제 5: 논리 연산자 - OR (||)
+      console.log("\n문제 5: 논리 OR 연산자");
+      let isWeekend = false;
+      let isHoliday = true;
+
+      let canRest = isWeekend || isHoliday;
+      console.log(`주말: ${isWeekend}, 공휴일: ${isHoliday}`);
+      console.log(`쉴 수 있음: ${canRest}`); // true
+
+      // OR 연산자를 이용한 기본값 설정
+      let userName = "";
+      let displayName = userName || "게스트";
+      console.log(`표시 이름: ${displayName}`); // "게스트"
+
+      // 문제 6: 논리 연산자 - NOT (!)
+      console.log("\n문제 6: 논리 NOT 연산자");
+      let isLoggedIn = false;
+
+      console.log(`로그인 상태: ${isLoggedIn}`);
+      console.log(`로그인 안됨: ${!isLoggedIn}`); // true
+
+      // 이중 부정으로 boolean 변환
+      let text = "Hello";
+      console.log(`!!text:`, !!text); // true (문자열 → boolean)
+      console.log(`!!0:`, !!0); // false
+      console.log(`!!"":`, !!""); // false
+
+      // 문제 7: 실전 예제 - 로그인 검증
+      console.log("\n문제 7: 로그인 검증");
+      let inputId = "admin";
+      let inputPw = "1234";
+      let correctId = "admin";
+      let correctPw = "1234";
+
+      let loginSuccess = inputId === correctId && inputPw === correctPw;
+      console.log(`로그인 ${loginSuccess ? "성공" : "실패"}`);
+
+      // 문제 8: 실전 예제 - 할인 적용
+      console.log("\n문제 8: 할인 적용");
+      let price = 50000;
+      let isMember = true;
+      let couponDiscount = 5000;
+
+      // 회원이면 10% 추가 할인
+      let memberDiscount = isMember ? price * 0.1 : 0;
+      let finalPrice = price - memberDiscount - couponDiscount;
+
+      console.log(`원가: ${price}원`);
+      console.log(`회원 할인: ${memberDiscount}원`);
+      console.log(`쿠폰 할인: ${couponDiscount}원`);
+      console.log(`최종 가격: ${finalPrice}원`);
+
+      // 문제 9: 실전 예제 - 범위 체크
+      console.log("\n문제 9: 점수 범위 체크");
+      let score = 85;
+
+      let isPass = score >= 60;
+      let isExcellent = score >= 90;
+      let isGood = score >= 80 && score < 90;
+
+      console.log(`점수: ${score}`);
+      console.log(`합격: ${isPass}`); // true
+      console.log(`우수: ${isExcellent}`); // false
+      console.log(`양호: ${isGood}`); // true
+
+      // 문제 10: 단축 평가 활용
+      console.log("\n문제 10: 단축 평가 활용");
+
+      // && 단축 평가: 왼쪽이 falsy면 왼쪽 반환, truthy면 오른쪽 반환
+      let user = { name: "김자두" };
+      let greeting = user && `안녕하세요, ${user.name}님!`;
+      console.log(greeting); // "안녕하세요, 김자두님!"
+
+      // || 단축 평가: 왼쪽이 truthy면 왼쪽 반환, falsy면 오른쪽 반환
+      let defaultValue = null || undefined || "" || "기본값";
+      console.log("기본값:", defaultValue); // "기본값"
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 산술 연산자:
+       *    +, -, *, /, % (나머지), ** (거듭제곱)
+       *    ++, -- (증감 연산자)
+       *
+       * 2. 비교 연산자:
+       *    == (동등), === (일치) ← 권장
+       *    !=, !==
+       *    >, <, >=, <=
+       *
+       * 3. 논리 연산자:
+       *    && (AND): 모두 true
+       *    || (OR): 하나만 true
+       *    ! (NOT): 반전
+       *
+       * 4. 단축 평가:
+       *    && : falsy면 왼쪽, truthy면 오른쪽
+       *    || : truthy면 왼쪽, falsy면 오른쪽
+       *
+       * 5. Best Practices:
+       *    - == 대신 === 사용
+       *    - 논리 연산자로 조건 체크
+       *    - 단축 평가로 기본값 설정
+       */
+    </script>
+  </body>
+</html>

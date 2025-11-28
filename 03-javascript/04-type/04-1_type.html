@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 원시 타입(Primitive Types)</title>
+  </head>
+  <body>
+    <script>
+      // JavaScript의 데이터 타입은 크게 원시 타입(Primitive Type)과 참조 타입(Reference Type)으로 나뉩니다.
+      // 원시 타입은 값이 변수에 직접 저장되는 불변(immutable) 데이터 타입입니다.
+
+      // 1. String (문자열)
+      // 텍스트 데이터를 나타냅니다. 작은따옴표(''), 큰따옴표(""), 백틱(``)으로 감쌉니다.
+      const myName = "홍길동";
+      const email = "test@example.com";
+      const template = `이름: ${myName}, 이메일: ${email}`;
+      console.log("String:", myName, typeof myName);
+      console.log("Template Literal:", template, typeof template);
+
+      // 2. Number (숫자)
+      // 정수와 실수를 모두 포함합니다.
+      const age = 30;
+      const height = 175.5;
+      console.log("Number (Integer):", age, typeof age);
+      console.log("Number (Float):", height, typeof height);
+
+      // 특별한 숫자 값들
+      const infinity = Infinity; // 양의 무한대
+      const negativeInfinity = -Infinity; // 음의 무한대
+      const nan = NaN; // Not-a-Number (산술 연산 불가)
+      console.log("Special Numbers:", infinity, negativeInfinity, nan);
+      console.log("1 / 0 =", 1 / 0); // Infinity
+      console.log(`'abc' / 2 =`, "abc" / 2); // NaN
+
+      // 3. Boolean (불리언)
+      // true 또는 false 값을 가집니다.
+      const isStudent = true;
+      const isMarried = false;
+      console.log("Boolean:", isStudent, typeof isStudent);
+
+      // 4. undefined
+      // 변수를 선언했지만 값을 할당하지 않은 상태를 나타냅니다.
+      let notAssigned;
+      console.log("undefined:", notAssigned, typeof notAssigned);
+
+      // 5. null
+      // '값이 없음'을 의도적으로 명시할 때 사용합니다.
+      // typeof null이 'object'로 나오는 것은 JavaScript의 초기 버그이지만, 하위 호환성을 위해 수정되지 않고 있습니다.
+      const noValue = null;
+      console.log("null:", noValue, typeof noValue); // object
+
+      // 6. Symbol (ES6+)
+      // 유일하고 변경 불가능한 값을 만들 때 사용합니다. 주로 객체 속성의 키로 사용됩니다.
+      const mySymbol1 = Symbol("description");
+      const mySymbol2 = Symbol("description");
+      console.log("Symbol:", mySymbol1, typeof mySymbol1);
+      console.log("mySymbol1 === mySymbol2 :", mySymbol1 === mySymbol2); // false (설명이 같아도 값은 유일함)
+
+      // 7. BigInt (ES2020+)
+      // Number가 표현할 수 있는 최대 정수(2^53 - 1)보다 큰 정수를 다룰 때 사용합니다.
+      // 숫자 뒤에 'n'을 붙여서 표현합니다.
+      const veryBigNumber = 9007199254740991n;
+      const bigIntFromNumber = BigInt(9007199254740991);
+      console.log("BigInt:", veryBigNumber, typeof veryBigNumber);
+      console.log("veryBigNumber + 1n =", veryBigNumber + 1n);
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 데이터 타입 확인하기
+      console.log("\n문제 1: 데이터 타입 확인");
+      let data1 = "안녕하세요";
+      let data2 = 42;
+      let data3 = true;
+      let data4;
+      let data5 = null;
+
+      console.log(`"안녕하세요"의 타입:`, typeof data1); // string
+      console.log(`42의 타입:`, typeof data2); // number
+      console.log(`true의 타입:`, typeof data3); // boolean
+      console.log(`undefined의 타입:`, typeof data4); // undefined
+      console.log(`null의 타입:`, typeof data5); // object (JavaScript의 버그)
+
+      // 문제 2: String 타입 다루기
+      console.log("\n문제 2: String 타입");
+      const firstName = "김";
+      const lastName = "자두";
+      const birthYear = 1999;
+
+      // 문자열 연결
+      const fullName = firstName + lastName;
+      console.log("전체 이름:", fullName);
+
+      // 템플릿 리터럴 사용
+      const introduction = `제 이름은 ${fullName}이고, ${
+        2024 - birthYear
+      }살입니다.`;
+      console.log(introduction);
+
+      // 문제 3: Number 타입 계산
+      console.log("\n문제 3: Number 타입");
+      const weight = 65.5; // kg
+      const _height = 1.75; // m
+
+      // BMI 계산: 체중(kg) / (신장(m) ** 2)
+      const bmi = weight / _height ** 2;
+      console.log(`BMI: ${bmi.toFixed(2)}`); // 소수점 2자리까지
+
+      // 특별한 숫자값
+      console.log(`10 / 0 =`, 10 / 0); // Infinity
+      console.log(`0 / 0 =`, 0 / 0); // NaN
+      console.log(`"문자" * 2 =`, "문자" * 2); // NaN
+
+      // 문제 4: Boolean 타입 활용
+      console.log("\n문제 4: Boolean 타입");
+      const isAdult = true;
+      const hasTicket = false;
+
+      console.log("성인:", isAdult);
+      console.log("티켓 소유:", hasTicket);
+      console.log("입장 가능:", isAdult && hasTicket); // false
+
+      // 비교 연산으로 boolean 생성
+      const myAge = 20;
+      const canVote = myAge >= 18;
+      console.log(`${myAge}살, 투표 가능:`, canVote); // true
+
+      // 문제 5: undefined vs null 구분
+      console.log("\n문제 5: undefined vs null");
+
+      // undefined: 값이 할당되지 않은 상태
+      let notYetAssigned;
+      console.log("값 미할당:", notYetAssigned); // undefined
+
+      // null: 의도적으로 값이 없음을 표현
+      let intentionallyEmpty = null;
+      console.log("의도적 비움:", intentionallyEmpty); // null
+
+      // 비교
+      console.log(`undefined == null:`, undefined == null); // true
+      console.log(`undefined === null:`, undefined === null); // false
+
+      // 문제 6: Symbol의 고유성
+      console.log("\n문제 6: Symbol 타입");
+      const id1 = Symbol("user");
+      const id2 = Symbol("user");
+
+      console.log("id1:", id1);
+      console.log("id2:", id2);
+      console.log("id1 === id2:", id1 === id2); // false (고유함)
+
+      // Symbol을 객체 속성으로 사용
+      const userObj = {
+        [id1]: "김자두",
+        name: "이몽룡",
+      };
+      console.log("userObj[id1]:", userObj[id1]); // "김자두"
+      console.log("userObj.name:", userObj.name); // "이몽룡"
+
+      // 문제 7: BigInt 큰 숫자 다루기
+      console.log("\n문제 7: BigInt 타입");
+
+      // Number의 안전한 정수 범위
+      console.log("Number.MAX_SAFE_INTEGER:", Number.MAX_SAFE_INTEGER);
+
+      // BigInt로 큰 숫자 다루기
+      const bigNum1 = 9007199254740991n;
+      const bigNum2 = 9007199254740992n;
+
+      console.log("bigNum1 + 1n:", bigNum1 + 1n);
+      console.log("bigNum2 * 2n:", bigNum2 * 2n);
+
+      // 주의: Number와 BigInt는 혼용 불가
+      // console.log(bigNum1 + 100); // TypeError!
+      console.log("bigNum1 + BigInt(100):", bigNum1 + BigInt(100)); // OK
+
+      // 문제 8: 타입 변환 (Type Conversion)
+      console.log("\n문제 8: 타입 변환");
+
+      // 문자열 → 숫자
+      const strNum = "123";
+      const num = Number(strNum);
+      console.log(`"123" → ${num}, 타입:`, typeof num);
+
+      // 숫자 → 문자열
+      const numValue = 456;
+      const str = String(numValue);
+      console.log(`456 → "${str}", 타입:`, typeof str);
+
+      // Boolean 변환
+      console.log("Boolean(0):", Boolean(0)); // false
+      console.log("Boolean(''):", Boolean("")); // false
+      console.log("Boolean('text'):", Boolean("text")); // true
+      console.log("Boolean(123):", Boolean(123)); // true
+
+      // 문제 9: 실전 예제 - 사용자 정보 관리
+      console.log("\n문제 9: 사용자 정보 관리");
+
+      const userId = Symbol("userId");
+      const userProfile = {
+        [userId]: 12345n, // BigInt로 대용량 ID 관리
+        name: "박민수",
+        age: 28,
+        email: "park@example.com",
+        isVerified: true,
+        lastLogin: null, // 아직 로그인 안 함
+      };
+
+      console.log("사용자 ID:", userProfile[userId]);
+      console.log("이름:", userProfile.name);
+      console.log("나이:", userProfile.age, typeof userProfile.age);
+      console.log("인증됨:", userProfile.isVerified);
+      console.log("마지막 로그인:", userProfile.lastLogin);
+
+      // 문제 10: Falsy vs Truthy 값
+      console.log("\n문제 10: Falsy vs Truthy");
+
+      // Falsy 값들 (조건문에서 false로 취급)
+      const falsyValues = [false, 0, -0, 0n, "", null, undefined, NaN];
+      console.log("Falsy 값들:");
+      falsyValues.forEach((value) => {
+        console.log(`  ${value} →`, Boolean(value)); // 모두 false
+      });
+
+      // Truthy 값들 (Falsy가 아닌 모든 값)
+      const truthyValues = [true, 1, -1, "text", " ", [], {}];
+      console.log("\nTruthy 값들:");
+      truthyValues.forEach((value) => {
+        console.log(
+          `  ${typeof value === "object" ? JSON.stringify(value) : value} →`,
+          Boolean(value)
+        ); // 모두 true
+      });
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 원시 타입 (Primitive Types):
+       *    - String: 문자열
+       *    - Number: 숫자 (정수, 실수)
+       *    - Boolean: true/false
+       *    - undefined: 미할당
+       *    - null: 의도적 빈 값
+       *    - Symbol: 고유한 식별자
+       *    - BigInt: 큰 정수
+       *
+       * 2. typeof 연산자:
+       *    - 데이터 타입을 문자열로 반환
+       *    - 주의: typeof null === "object" (버그)
+       *
+       * 3. 타입 변환:
+       *    - Number(), String(), Boolean()
+       *    - 명시적 변환 권장
+       *
+       * 4. Falsy 값 (7가지):
+       *    false, 0, -0, 0n, "", null, undefined, NaN
+       *
+       * 5. 특별한 숫자:
+       *    - Infinity: 무한대
+       *    - NaN: 숫자가 아님 (Not a Number)
+       *
+       * 6. Best Practices:
+       *    - 타입을 명확히 지정
+       *    - undefined 대신 null 사용 권장
+       *    - 큰 정수는 BigInt 사용
+       *    - Symbol로 고유 키 생성
+       */
+    </script>
+  </body>
+</html>

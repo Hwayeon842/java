@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 'this'</title>
+  </head>
+  <body>
+    <button id="myButton">Click Me (Regular Function)</button>
+    <button id="arrowButton">Click Me (Arrow Function)</button>
+
+    <script>
+      // 'this'는 함수가 호출되는 방식(호출 컨텍스트)에 따라 동적으로 결정되는 특별한 키워드입니다.
+
+      // 1. 전역 컨텍스트 (Global Context)
+      // - 코드의 가장 바깥 레벨에서 'this'는 전역 객체를 가리킵니다.
+      // - 브라우저 환경에서는 window 객체입니다.
+      console.log("--- 1. 전역 컨텍스트 ---");
+      console.log("전역 this:", this); // window
+
+      // 2. 함수 컨텍스트 (Function Context) - 단순 호출
+      // - 일반 함수 내부에서 호출된 'this'는 기본적으로 전역 객체(window)를 가리킵니다.
+      // - 단, 'use strict' (엄격 모드)에서는 undefined 입니다.
+      console.log("\n--- 2. 함수 컨텍스트 (단순 호출) ---");
+      function showThis() {
+        console.log("일반 함수 this:", this);
+      }
+      showThis(); // window
+
+      // 3. 메소드 컨텍스트 (Method Context)
+      // - 객체의 메소드로 함수가 호출될 때, 'this'는 해당 메소드를 호출한 객체를 가리킵니다.
+      console.log("\n--- 3. 메소드 컨텍스트 ---");
+      const user = {
+        name: "홍길동",
+        greet: function () {
+          // 이 때의 this는 user 객체입니다.
+          console.log(`안녕하세요, ${this.name}님!`);
+          console.log("메소드 this:", this);
+        },
+      };
+      user.greet();
+
+      // 4. 화살표 함수에서의 this (Arrow Function Context)
+      // - 화살표 함수는 자신만의 'this'를 생성하지 않습니다.
+      // - 대신, 자신을 감싸고 있는 상위 스코프(lexical scope)의 'this'를 그대로 물려받습니다.
+      console.log("\n--- 4. 화살표 함수에서의 this ---");
+      const person = {
+        name: "김철수",
+        age: 30,
+        // 일반 함수 메소드
+        getInfo: function () {
+          console.log("getInfo의 this:", this); // person 객체
+
+          // setTimeout의 콜백 함수(일반 함수)는 단독으로 호출되므로 this는 window가 됨
+          setTimeout(function () {
+            console.log("setTimeout(일반함수)의 this:", this); // window
+            // console.log(`이름: ${this.name}, 나이: ${this.age}`); // 의도대로 동작하지 않음
+          }, 100);
+
+          // 화살표 함수는 상위 스코프(getInfo)의 this를 그대로 사용함
+          setTimeout(() => {
+            console.log("setTimeout(화살표함수)의 this:", this); // person 객체
+            console.log(`이름: ${this.name}, 나이: ${this.age}`); // 의도대로 동작함
+          }, 200);
+        },
+      };
+      person.getInfo();
+
+      // 5. 이벤트 핸들러 컨텍스트 (Event Handler Context)
+      // - 일반 함수를 이벤트 핸들러로 사용하면, 'this'는 이벤트를 받은 DOM 요소를 가리킵니다.
+      // - 화살표 함수를 사용하면, 'this'는 상위 스코프(자신이 정의된 환경)의 'this'를 가리킵니다 (여기서는 window).
+      console.log("\n--- 7. 이벤트 핸들러 컨텍스트 ---");
+      const myButton = document.getElementById("myButton");
+      const arrowButton = document.getElementById("arrowButton");
+
+      myButton.addEventListener("click", function () {
+        console.log("이벤트 핸들러(일반함수) this:", this); // <button id="myButton">...</button>
+        this.textContent = "Clicked!";
+      });
+
+      arrowButton.addEventListener("click", () => {
+        console.log("이벤트 핸들러(화살표함수) this:", this); // window
+        // this.textContent = 'Clicked!'; // TypeError: this.textContent is not a function
+      });
+
+      // 6. 명시적 바인딩 (Explicit Binding) - call, apply, bind
+      // - 'this'를 특정 객체에 강제로 바인딩(연결)하는 방법입니다.
+      console.log("\n--- 5. 명시적 바인딩 ---");
+      function introduce(job, country) {
+        console.log(
+          `저는 ${this.name}이고, 직업은 ${job}이며, ${country}에서 왔습니다.`
+        );
+      }
+
+      const student = { name: "이영희" };
+
+      // call(thisArg, arg1, arg2, ...): this를 student로 설정하고 함수 호출
+      introduce.call(student, "학생", "한국");
+
+      // apply(thisArg, [arg1, arg2, ...]): this를 student로 설정하고, 인수를 배열로 전달하여 함수 호출
+      introduce.apply(student, ["대학생", "미국"]);
+
+      // bind(thisArg): this가 student로 영구히 바인딩된 새로운 함수를 반환
+      const introduceStudent = introduce.bind(student, "교사", "캐나다");
+      introduceStudent(); // 나중에 호출해도 this는 student로 고정됨
+
+      // 7. 생성자 함수 컨텍스트 (Constructor Context)
+      // - 'new' 키워드를 사용하여 함수를 생성자 함수로 호출할 때, 'this'는 새로 생성되는 객체를 가리킵니다.
+      console.log("\n--- 6. 생성자 함수 컨텍스트 ---");
+      function Car(brand, model) {
+        // 이 때의 this는 새로 생성될 인스턴스(myCar)를 가리킴
+        this.brand = brand;
+        this.model = model;
+        console.log("생성자 함수 this:", this);
+      }
+
+      const myCar = new Car("Hyundai", "Sonata");
+      console.log("생성된 인스턴스:", myCar);
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 전역 this
+      console.log("\n문제 1: 전역 this");
+      console.log("전역에서 this:", this); // window (브라우저)
+
+      // 문제 2: 메소드에서의 this
+      console.log("\n문제 2: 메소드 this");
+      const calculator = {
+        value: 0,
+        add: function(num) {
+          this.value += num;
+          return this.value;
+        },
+        subtract: function(num) {
+          this.value -= num;
+          return this.value;
+        }
+      };
+
+      console.log(calculator.add(10));      // 10
+      console.log(calculator.add(5));       // 15
+      console.log(calculator.subtract(3));  // 12
+
+      // 문제 3: 일반 함수 vs 화살표 함수
+      console.log("\n문제 3: 일반 함수 vs 화살표 함수");
+      const obj = {
+        name: "김자두",
+        regularFunc: function() {
+          console.log("일반 함수 this:", this);
+          console.log("이름:", this.name);
+        },
+        arrowFunc: () => {
+          console.log("화살표 함수 this:", this); // window
+          // console.log("이름:", this.name); // undefined (window에는 name이 없음)
+        }
+      };
+
+      obj.regularFunc();
+      obj.arrowFunc();
+
+      // 문제 4: setTimeout과 this
+      console.log("\n문제 4: setTimeout과 this");
+      const timer = {
+        seconds: 0,
+        start: function() {
+          // 일반 함수 - this가 window가 됨
+          setTimeout(function() {
+            console.log("일반 함수:", this); // window
+          }, 100);
+
+          // 화살표 함수 - 상위 스코프(start)의 this 사용
+          setTimeout(() => {
+            this.seconds++;
+            console.log("화살표 함수:", this); // timer 객체
+            console.log("경과 시간:", this.seconds);
+          }, 200);
+        }
+      };
+
+      timer.start();
+
+      // 문제 5: call 메소드
+      console.log("\n문제 5: call 메소드");
+      function greetPerson(greeting, punctuation) {
+        console.log(`${greeting}, ${this.name}${punctuation}`);
+      }
+
+      const person1 = { name: "홍길동" };
+      const person2 = { name: "김철수" };
+
+      greetPerson.call(person1, "안녕하세요", "!");
+      greetPerson.call(person2, "반갑습니다", ".");
+
+      // 문제 6: apply 메소드
+      console.log("\n문제 6: apply 메소드");
+      function printInfo(age, city) {
+        console.log(`${this.name}은(는) ${age}세이고, ${city}에 살고 있습니다.`);
+      }
+
+      const user1 = { name: "이영희" };
+      const user2 = { name: "박민수" };
+
+      printInfo.apply(user1, [25, "서울"]);
+      printInfo.apply(user2, [30, "부산"]);
+
+      // 문제 7: bind 메소드
+      console.log("\n문제 7: bind 메소드");
+      const pet = {
+        name: "멍멍이",
+        sound: "멍멍",
+        bark: function() {
+          console.log(`${this.name}가 ${this.sound}!`);
+        }
+      };
+
+      // bind로 this를 영구히 고정
+      const boundBark = pet.bark.bind(pet);
+
+      // 다른 컨텍스트에서 호출해도 this는 pet
+      setTimeout(boundBark, 300);
+
+      // 문제 8: 생성자 함수와 this
+      console.log("\n문제 8: 생성자 함수");
+      function Person(name, age) {
+        this.name = name;
+        this.age = age;
+        this.introduce = function() {
+          console.log(`안녕하세요, ${this.name}(${this.age}세)입니다.`);
+        };
+      }
+
+      const p1 = new Person("김자두", 20);
+      const p2 = new Person("이몽룡", 25);
+
+      p1.introduce();
+      p2.introduce();
+
+      // 문제 9: 메소드 분리 문제
+      console.log("\n문제 9: 메소드 분리 문제");
+      const counter = {
+        count: 0,
+        increment: function() {
+          this.count++;
+          console.log("현재 count:", this.count);
+        }
+      };
+
+      counter.increment(); // 정상 동작: 1
+
+      // 메소드를 변수에 할당하면 this가 window가 됨
+      const inc = counter.increment;
+      // inc(); // 오류: this.count는 undefined
+
+      // bind로 해결
+      const boundInc = counter.increment.bind(counter);
+      boundInc(); // 정상 동작: 2
+
+      // 문제 10: 실전 예제 - 은행 계좌
+      console.log("\n문제 10: 은행 계좌");
+      const bankAccount = {
+        owner: "김자두",
+        balance: 10000,
+        deposit: function(amount) {
+          this.balance += amount;
+          console.log(`${amount}원 입금. 잔액: ${this.balance}원`);
+        },
+        withdraw: function(amount) {
+          if (this.balance >= amount) {
+            this.balance -= amount;
+            console.log(`${amount}원 출금. 잔액: ${this.balance}원`);
+          } else {
+            console.log("잔액이 부족합니다.");
+          }
+        },
+        checkBalance: function() {
+          console.log(`${this.owner}님의 잔액: ${this.balance}원`);
+        }
+      };
+
+      bankAccount.checkBalance();
+      bankAccount.deposit(5000);
+      bankAccount.withdraw(3000);
+      bankAccount.checkBalance();
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 전역 컨텍스트:
+       *    - this = window (브라우저)
+       *
+       * 2. 메소드:
+       *    obj.method()
+       *    - this = obj (호출한 객체)
+       *
+       * 3. 일반 함수:
+       *    function() { this }
+       *    - this = window (전역)
+       *    - strict mode에서는 undefined
+       *
+       * 4. 화살표 함수:
+       *    () => { this }
+       *    - 자체 this 없음
+       *    - 상위 스코프의 this 사용
+       *
+       * 5. 명시적 바인딩:
+       *    - call(thisArg, arg1, arg2, ...)
+       *    - apply(thisArg, [args])
+       *    - bind(thisArg) → 새 함수 반환
+       *
+       * 6. 생성자 함수:
+       *    new Constructor()
+       *    - this = 새 인스턴스
+       *
+       * 7. 이벤트 핸들러:
+       *    - 일반 함수: this = 이벤트 대상 DOM
+       *    - 화살표 함수: this = 상위 스코프
+       *
+       * 8. 주의사항:
+       *    - 메소드를 변수에 할당하면 this 손실
+       *    - setTimeout 등 콜백에서 this 주의
+       *    - 화살표 함수는 this 바인딩 불가
+       *
+       * 9. 활용:
+       *    - 객체 메소드
+       *    - 이벤트 핸들러
+       *    - 생성자 패턴
+       *    - 콜백 함수
+       */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Array와 메소드</title>
+  </head>
+  <body>
+    <script>
+      // Array: 여러 개의 값을 순서대로 저장하는 참조 타입(객체)입니다.
+
+      // 1. 배열 생성
+      console.log("--- 배열 생성 ---");
+      const fruits = ["사과", "바나나", "딸기"];
+      const numbers = [1, 2, 3, 4, 5];
+      const mixed = ["hello", 123, true, null, { name: "객체" }];
+
+      console.log("fruits:", fruits);
+      console.log("numbers:", numbers);
+      console.log("mixed:", mixed);
+
+      // 2. 배열의 주요 속성과 접근
+      console.log("\n--- 배열 속성 및 접근 ---");
+      console.log(`fruits.length: ${fruits.length}`); // 3
+      console.log(`fruits[0]: ${fruits[0]}`); // '사과' (0-based index)
+      console.log(`fruits[fruits.length - 1]: ${fruits[fruits.length - 1]}`); // 마지막 요소: '딸기'
+
+      // 3. 배열을 직접 수정하는 메소드 (Mutator Methods)
+      console.log("\n--- 배열 직접 수정 메소드 ---");
+      let colors = ["빨강", "초록", "파랑"];
+      console.log("원본 colors:", colors);
+
+      // push(): 배열 끝에 요소 추가. 새로운 길이를 반환.
+      colors.push("노랑");
+      console.log(`push('노랑') 후:`, colors);
+
+      // pop(): 배열 끝 요소 제거. 제거된 요소를 반환.
+      const poppedColor = colors.pop();
+      console.log(`pop() 후:`, colors, `(제거된 요소: ${poppedColor})`);
+
+      // unshift(): 배열 앞에 요소 추가. 새로운 길이를 반환.
+      colors.unshift("주황");
+      console.log(`unshift('주황') 후:`, colors);
+
+      // shift(): 배열 앞 요소 제거. 제거된 요소를 반환.
+      const shiftedColor = colors.shift();
+      console.log(`shift() 후:`, colors, `(제거된 요소: ${shiftedColor})`);
+
+      // splice(start, deleteCount, item1, ...): 배열의 기존 요소를 삭제 또는 교체하거나 새 요소를 추가.
+      colors.splice(1, 1, "Green", "Blue"); // index 1에서 1개 요소를 지우고, 그 자리에 'Green', 'Blue' 추가
+      console.log(`splice(1, 1, 'Green', 'Blue') 후:`, colors);
+
+      // sort(): 배열 요소를 정렬. (기본: 유니코드 코드 포인트 순서)
+      let unsorted = [3, 1, 10, 2, 5];
+      console.log(`원본 unsorted:`, unsorted);
+      unsorted.sort(); // 문자열로 변환 후 정렬 -> [1, 10, 2, 3, 5]
+      console.log(`기본 sort() 후:`, unsorted);
+      // 숫자 정렬을 위해서는 비교 함수 제공
+      unsorted.sort((a, b) => a - b); // 오름차순
+      console.log(`숫자 오름차순 sort() 후:`, unsorted);
+      unsorted.sort((a, b) => b - a); // 내림차순
+      console.log(`숫자 내림차순 sort() 후:`, unsorted);
+
+      // 4. 새로운 배열을 반환하는 메소드 (Accessor/Iteration Methods)
+      console.log("\n--- 새로운 배열 반환 메소드 ---");
+      const original = ["a", "b", "c", "d", "e"];
+      console.log("원본 original:", original);
+
+      // slice(start, end): 배열의 일부를 복사하여 새 배열로 반환 (end 인덱스는 미포함)
+      const sliced = original.slice(1, 4);
+      console.log(`slice(1, 4):`, sliced); // ['b', 'c', 'd']
+
+      // concat(array2, ...): 여러 배열을 합쳐 새 배열로 반환
+      const newArray = sliced.concat(["f", "g"]);
+      console.log(`concat(['f', 'g']):`, newArray);
+
+      // forEach(callback): 각 요소에 대해 callback 함수 실행 (반환값 없음)
+      console.log("forEach: (콘솔에 각 요소 출력)");
+      original.forEach((item, index) => {
+        console.log(`  index ${index}: ${item}`);
+      });
+
+      // map(callback): 각 요소에 callback 함수를 실행한 결과를 모아 새 배열로 반환
+      const mapped = numbers.map((num) => num * 2);
+      console.log(`numbers.map(num => num * 2):`, mapped);
+
+      // filter(callback): callback 함수가 true를 반환하는 요소만 모아 새 배열로 반환
+      const filtered = numbers.filter((num) => num > 3);
+      console.log(`numbers.filter(num => num > 3):`, filtered);
+
+      // reduce(callback, initialValue): 각 요소에 대해 (누적) callback을 실행해 하나의 결과값을 반환
+      const sum = numbers.reduce(
+        (accumulator, current) => accumulator + current,
+        0
+      );
+      console.log(`numbers.reduce((acc, cur) => acc + cur, 0):`, sum);
+
+      // 5. 탐색 메소드
+      console.log("\n--- 탐색 메소드 ---");
+      const searchTarget = ["apple", "banana", "orange", "banana", "kiwi"];
+
+      // indexOf(item) / lastIndexOf(item): 요소의 인덱스 반환 (없으면 -1)
+      console.log(`indexOf('banana'): ${searchTarget.indexOf("banana")}`); // 1
+      console.log(
+        `lastIndexOf('banana'): ${searchTarget.lastIndexOf("banana")}`
+      ); // 3
+
+      // includes(item): 요소 포함 여부를 boolean으로 반환
+      console.log(`includes('orange'): ${searchTarget.includes("orange")}`); // true
+
+      // find(callback): callback이 true를 반환하는 첫 번째 요소를 반환
+      const found = numbers.find((num) => num > 2);
+      console.log(`numbers.find(num => num > 2):`, found); // 3
+
+      // findIndex(callback): callback이 true를 반환하는 첫 번째 요소의 인덱스를 반환
+      const foundIndex = numbers.findIndex((num) => num > 2);
+      console.log(`numbers.findIndex(num => num > 2):`, foundIndex); // 2
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 배열 생성과 접근
+      console.log("\n문제 1: 배열 생성과 접근");
+      const students = ["김자두", "이몽룡", "성춘향", "홍길동"];
+
+      console.log("학생 배열:", students);
+      console.log("학생 수:", students.length); // 4
+      console.log("첫 번째 학생:", students[0]); // "김자두"
+      console.log("마지막 학생:", students[students.length - 1]); // "홍길동"
+
+      // 문제 2: push, pop - 배열 끝 조작
+      console.log("\n문제 2: push, pop");
+      const cart = ["사과", "바나나"];
+      console.log("초기 장바구니:", cart);
+
+      cart.push("오렌지");
+      console.log("push 후:", cart); // ["사과", "바나나", "오렌지"]
+
+      const removed = cart.pop();
+      console.log("pop 후:", cart); // ["사과", "바나나"]
+      console.log("제거된 항목:", removed); // "오렌지"
+
+      // 문제 3: unshift, shift - 배열 앞 조작
+      console.log("\n문제 3: unshift, shift");
+      const queue = [2, 3, 4];
+      console.log("초기 큐:", queue);
+
+      queue.unshift(1);
+      console.log("unshift(1) 후:", queue); // [1, 2, 3, 4]
+
+      const first = queue.shift();
+      console.log("shift 후:", queue); // [2, 3, 4]
+      console.log("제거된 첫 요소:", first); // 1
+
+      // 문제 4: splice - 요소 삭제/추가/교체
+      console.log("\n문제 4: splice");
+      const months = ["Jan", "March", "April", "June"];
+
+      // 인덱스 1에 "Feb" 추가 (삭제 없음)
+      months.splice(1, 0, "Feb");
+      console.log("Feb 추가:", months); // ["Jan", "Feb", "March", "April", "June"]
+
+      // 인덱스 4에서 1개 삭제하고 "May" 추가
+      months.splice(4, 1, "May");
+      console.log("May로 교체:", months); // ["Jan", "Feb", "March", "April", "May"]
+
+      // 문제 5: slice - 배열 복사
+      console.log("\n문제 5: slice");
+      const animals = ["개", "고양이", "토끼", "햄스터", "거북이"];
+
+      const sliced1 = animals.slice(1, 4);
+      console.log("slice(1, 4):", sliced1); // ["고양이", "토끼", "햄스터"]
+
+      const sliced2 = animals.slice(2);
+      console.log("slice(2):", sliced2); // ["토끼", "햄스터", "거북이"]
+
+      const sliced3 = animals.slice(-2);
+      console.log("slice(-2):", sliced3); // ["햄스터", "거북이"]
+
+      console.log("원본 유지:", animals); // 원본은 변하지 않음
+
+      // 문제 6: map - 배열 변환
+      console.log("\n문제 6: map");
+      const prices = [1000, 2000, 3000, 4000];
+
+      const discounted = prices.map((price) => price * 0.9);
+      console.log("10% 할인:", discounted); // [900, 1800, 2700, 3600]
+
+      const formatted = prices.map((price) => `${price}원`);
+      console.log("포맷팅:", formatted); // ["1000원", "2000원", ...]
+
+      // 문제 7: filter - 배열 필터링
+      console.log("\n문제 7: filter");
+      const ages = [15, 22, 18, 30, 12, 25];
+
+      const adults = ages.filter((age) => age >= 18);
+      console.log("성인 나이:", adults); // [22, 18, 30, 25]
+
+      const teens = ages.filter((age) => age >= 13 && age < 20);
+      console.log("청소년 나이:", teens); // [15, 18]
+
+      // 문제 8: reduce - 배열 축약
+      console.log("\n문제 8: reduce");
+      const nums = [1, 2, 3, 4, 5];
+
+      const sumReduce = nums.reduce((acc, cur) => acc + cur, 0);
+      console.log("합계:", sumReduce); // 15
+
+      const product = nums.reduce((acc, cur) => acc * cur, 1);
+      console.log("곱:", product); // 120
+
+      // 최댓값 구하기
+      const maxReduce = nums.reduce((max, cur) => (cur > max ? cur : max), nums[0]);
+      console.log("최댓값:", maxReduce); // 5
+
+      // 문제 9: find, findIndex - 요소 찾기
+      console.log("\n문제 9: find, findIndex");
+      const users = [
+        { id: 1, name: "김철수", age: 25 },
+        { id: 2, name: "이영희", age: 30 },
+        { id: 3, name: "박민수", age: 28 },
+      ];
+
+      const user = users.find((u) => u.id === 2);
+      console.log("ID 2인 사용자:", user); // {id: 2, name: "이영희", age: 30}
+
+      const index = users.findIndex((u) => u.name === "박민수");
+      console.log("박민수의 인덱스:", index); // 2
+
+      // 문제 10: sort - 배열 정렬
+      console.log("\n문제 10: sort");
+      const numArray = [3, 1, 4, 1, 5, 9, 2, 6];
+
+      // 오름차순
+      const ascending = [...numArray].sort((a, b) => a - b);
+      console.log("오름차순:", ascending); // [1, 1, 2, 3, 4, 5, 6, 9]
+
+      // 내림차순
+      const descending = [...numArray].sort((a, b) => b - a);
+      console.log("내림차순:", descending); // [9, 6, 5, 4, 3, 2, 1, 1]
+
+      // 객체 배열 정렬
+      const products = [
+        { name: "노트북", price: 1200000 },
+        { name: "마우스", price: 30000 },
+        { name: "키보드", price: 80000 },
+      ];
+
+      const byPrice = [...products].sort((a, b) => a.price - b.price);
+      console.log("가격순 정렬:", byPrice);
+
+      // 문제 11: 실전 예제 - 장바구니 관리
+      console.log("\n문제 11: 장바구니 관리");
+      const shoppingCart = [
+        { name: "사과", price: 2000, quantity: 3 },
+        { name: "바나나", price: 3000, quantity: 2 },
+        { name: "우유", price: 2500, quantity: 1 },
+      ];
+
+      // 총 금액 계산
+      const totalPrice = shoppingCart.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+      );
+      console.log("총 금액:", totalPrice + "원"); // 14500원
+
+      // 가격이 2500원 이상인 상품만 필터링
+      const expensive = shoppingCart.filter((item) => item.price >= 2500);
+      console.log("2500원 이상:", expensive);
+
+      // 모든 상품명 추출
+      const itemNames = shoppingCart.map((item) => item.name);
+      console.log("상품명:", itemNames); // ["사과", "바나나", "우유"]
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 배열 생성:
+       *    const arr = [1, 2, 3];
+       *    const arr = new Array(1, 2, 3);
+       *
+       * 2. 원본 수정 메소드:
+       *    - push(), pop(): 끝에 추가/제거
+       *    - unshift(), shift(): 앞에 추가/제거
+       *    - splice(): 요소 삭제/추가/교체
+       *    - sort(): 정렬 (원본 변경)
+       *
+       * 3. 새 배열 반환 메소드:
+       *    - slice(): 부분 복사
+       *    - concat(): 배열 합치기
+       *    - map(): 변환
+       *    - filter(): 필터링
+       *    - reduce(): 축약
+       *
+       * 4. 탐색 메소드:
+       *    - indexOf(), lastIndexOf(): 인덱스 찾기
+       *    - includes(): 포함 여부
+       *    - find(), findIndex(): 조건 검색
+       *
+       * 5. 순회:
+       *    - forEach(): 각 요소 처리
+       *    - for...of: 값 순회
+       *    - for: 인덱스 제어 순회
+       *
+       * 6. 주의사항:
+       *    - 인덱스는 0부터 시작
+       *    - sort()는 원본 변경 (복사 후 정렬 권장)
+       *    - 숫자 정렬 시 비교 함수 필요
+       */
+    </script>
+  </body>
+</html>

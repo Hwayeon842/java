@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>매개변수 초기화</title>
+  </head>
+  <body>
+    <script>
+      // ES6 이전 방식
+      function greetOld(name, message) {
+        name = name || "Guest";
+        message = message || "Welcome";
+        console.log(`${name}, ${message}!`);
+      }
+
+      console.log("--- ES6 이전 방식 ---");
+      greetOld("홍길동", "안녕하세요");
+      greetOld("홍길동");
+      greetOld();
+
+      // ES6+ 기본 매개변수
+      function greetNew(name = "Guest", message = "Welcome") {
+        console.log(`${name}, ${message}!`);
+      }
+
+      console.log("\n--- ES6+ 기본 매개변수 ---");
+      greetNew("홍길동", "안녕하세요");
+      greetNew("홍길동"); // message는 기본값 사용
+      greetNew(); // name, message 둘 다 기본값 사용
+
+      // undefined를 전달하면 기본값이 사용됩니다.
+      console.log("\n--- undefined 전달 ---");
+      greetNew(undefined, "반갑습니다");
+
+      // null은 값으로 취급되어 기본값이 사용되지 않습니다.
+      console.log("\n--- null 전달 ---");
+      greetNew(null, "반갑습니다");
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 간단한 기본값
+      console.log("\n문제 1: 기본값");
+      function multiply(a, b = 1) {
+        return a * b;
+      }
+
+      console.log(multiply(5, 2)); // 10
+      console.log(multiply(5));    // 5
+
+      // 문제 2: 여러 기본값
+      console.log("\n문제 2: 여러 기본값");
+      function createProduct(name, price = 0, stock = 0) {
+        console.log(`상품: ${name}, 가격: ${price}원, 재고: ${stock}개`);
+      }
+
+      createProduct("노트북", 1200000, 10);
+      createProduct("마우스", 30000);
+      createProduct("키보드");
+
+      // 문제 3: 기본값 + 구조 분해
+      console.log("\n문제 3: 기본값 + 구조 분해");
+      function configureServer({ host = "localhost", port = 3000, ssl = false }) {
+        console.log(`서버: ${host}:${port}, SSL: ${ssl}`);
+      }
+
+      configureServer({ host: "example.com", port: 8080 });
+      configureServer({});
+
+      /*
+       * 핵심 정리:
+       * - 기본값으로 undefined 방지
+       * - undefined 전달시 기본값 사용
+       * - null은 기본값 적용 안 됨
+       */
+    </script>
+  </body>
+</html>

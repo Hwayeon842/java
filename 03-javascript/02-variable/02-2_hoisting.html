@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 호이스팅(Hoisting)</title>
+  </head>
+  <body>
+    <script>
+      // 호이스팅(Hoisting): 변수나 함수의 선언이 해당 스코프의 최상단으로 끌어올려지는 것처럼 동작하는 현상
+
+      // 1. var 변수 호이스팅
+      // 선언은 호이스팅되지만, 할당은 호이스팅되지 않습니다.
+      // 변수는 선언과 동시에 undefined로 초기화됩니다.
+      console.log("var 호이스팅:", myVar); // undefined (에러가 발생하지 않음)
+      var myVar = "Hello, var!";
+      console.log("var 할당 후:", myVar); // Hello, var!
+
+      // 2. let, const 변수 호이스팅
+      // 선언은 호이스팅되지만, 초기화는 되지 않습니다.
+      // 선언문 이전에 접근하면 일시적 사각지대(TDZ: Temporal Dead Zone)에 빠져 ReferenceError가 발생합니다.
+      try {
+        console.log("let 호이스팅:", myLet); // ReferenceError
+      } catch (e) {
+        console.error(e);
+      }
+      let myLet = "Hello, let!";
+      console.log("let 할당 후:", myLet);
+
+      try {
+        console.log("const 호이스팅:", myConst); // ReferenceError
+      } catch (e) {
+        console.error(e);
+      }
+      const myConst = "Hello, const!";
+      console.log("const 할당 후:", myConst);
+
+      // 3. 함수 선언문(Function Declaration) 호이스팅
+      // 함수 선언문은 선언과 동시에 완성된 함수 객체로 초기화되어 통째로 호이스팅됩니다.
+      // 따라서 선언문 이전에 호출해도 정상적으로 작동합니다.
+      sayHello(); // "안녕하세요!"
+
+      function sayHello() {
+        console.log("안녕하세요!");
+      }
+
+      // 4. 함수 표현식(Function Expression) 호이스팅
+      // 함수 표현식은 변수 호이스팅 규칙을 따릅니다.
+      // var로 선언된 경우, 변수 선언만 호이스팅되고 undefined로 초기화됩니다.
+      try {
+        sayGoodbye(); // TypeError: sayGoodbye is not a function
+      } catch (e) {
+        console.error(e);
+      }
+
+      var sayGoodbye = function () {
+        console.log("안녕히 가세요!");
+      };
+
+      sayGoodbye();
+
+      // let이나 const로 선언된 함수 표현식은 TDZ의 영향을 받습니다.
+      try {
+        saySomething(); // ReferenceError
+      } catch (e) {
+        console.error(e);
+      }
+
+      let saySomething = function () {
+        console.log("무언가 말해봐요.");
+      };
+
+      saySomething();
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: var 호이스팅 동작 예측
+      // 아래 코드의 실행 결과를 예측해보세요
+      console.log("\n문제 1: var 호이스팅");
+      console.log(message1); // undefined (에러 아님!)
+      var message1 = "Hello";
+      console.log(message1); // "Hello"
+
+      // 위 코드는 실제로 아래처럼 동작합니다:
+      // var message1;              // 선언이 최상단으로 호이스팅
+      // console.log(message1);     // undefined
+      // message1 = "Hello";        // 할당은 원래 위치에서 실행
+      // console.log(message1);     // "Hello"
+
+      // 문제 2: let/const의 TDZ(Temporal Dead Zone) 이해
+      console.log("\n문제 2: TDZ 이해");
+
+      // let과 const는 선언 전에 접근하면 ReferenceError 발생
+      try {
+        console.log(message2); // ReferenceError!
+        let message2 = "World";
+      } catch (e) {
+        console.log("에러 발생:", e.message);
+      }
+
+      // TDZ: 스코프 시작부터 변수 선언까지의 구간
+      {
+        // TDZ 시작
+        // console.log(tempVar); // ReferenceError
+        // TDZ 구간
+        let tempVar = "값"; // TDZ 종료
+        console.log(tempVar); // 정상 접근 가능
+      }
+
+      // 문제 3: 함수 선언문 vs 함수 표현식 호이스팅
+      console.log("\n문제 3: 함수 호이스팅");
+
+      // 함수 선언문: 호이스팅되어 선언 전에 호출 가능
+      greet1(); // "안녕하세요!" - 정상 작동
+
+      function greet1() {
+        console.log("안녕하세요!");
+      }
+
+      // 함수 표현식 (var): 변수만 호이스팅, undefined로 초기화
+      try {
+        greet2(); // TypeError: greet2 is not a function
+      } catch (e) {
+        console.log("에러 발생:", e.message);
+      }
+
+      var greet2 = function () {
+        console.log("반갑습니다!");
+      };
+
+      greet2(); // 이제 정상 작동
+
+      // 함수 표현식 (let/const): TDZ의 영향
+      try {
+        greet3(); // ReferenceError
+      } catch (e) {
+        console.log("에러 발생:", e.message);
+      }
+
+      const greet3 = function () {
+        console.log("환영합니다!");
+      };
+
+      greet3(); // 정상 작동
+
+      // 문제 4: 실행 순서 예측하기
+      console.log("\n문제 4: 실행 순서 예측");
+
+      var score = 100;
+
+      function showScore() {
+        console.log("1번 score:", score); // undefined (함수 내부 var score가 호이스팅)
+        var score = 85;
+        console.log("2번 score:", score); // 85
+      }
+
+      showScore();
+      console.log("3번 score:", score); // 100 (전역 변수)
+
+      // 위 함수는 실제로 아래처럼 동작합니다:
+      // function showScore() {
+      //   var score;                    // 호이스팅
+      //   console.log("1번:", score);   // undefined
+      //   score = 85;                   // 할당
+      //   console.log("2번:", score);   // 85
+      // }
+
+      // 문제 5: 여러 var 선언의 호이스팅
+      console.log("\n문제 5: 여러 변수 호이스팅");
+
+      console.log(a); // undefined
+      console.log(b); // undefined
+      console.log(c); // undefined
+
+      var a = 1;
+      var b = 2;
+      var c = 3;
+
+      console.log(a, b, c); // 1 2 3
+
+      // 문제 6: 함수 내부 호이스팅
+      console.log("\n문제 6: 함수 내부 호이스팅");
+
+      function testHoisting() {
+        console.log("함수 시작");
+
+        // 내부 함수 선언문도 호이스팅됩니다
+        innerFunction(); // "내부 함수 호출" - 정상 작동
+
+        function innerFunction() {
+          console.log("내부 함수 호출");
+        }
+
+        // 내부 변수도 호이스팅됩니다
+        console.log(innerVar); // undefined
+        var innerVar = "내부 변수";
+        console.log(innerVar); // "내부 변수"
+      }
+
+      testHoisting();
+
+      // 문제 7: 조건문 내부의 호이스팅
+      console.log("\n문제 7: 조건문 내부 호이스팅");
+
+      console.log(condition); // undefined
+      var condition = true;
+
+      if (condition) {
+        console.log(insideVar); // undefined (var는 함수 스코프)
+        var insideVar = "조건문 내부";
+        console.log(insideVar); // "조건문 내부"
+      }
+
+      console.log(insideVar); // "조건문 내부" (블록 밖에서도 접근 가능!)
+
+      // let/const는 블록 스코프를 가지므로 다릅니다
+      if (true) {
+        let blockLet = "블록 스코프";
+        const blockConst = "블록 스코프";
+        console.log(blockLet, blockConst);
+      }
+      // console.log(blockLet); // ReferenceError
+      // console.log(blockConst); // ReferenceError
+
+      // 문제 8: 실전 예제 - 함수 선언 방식 비교
+      console.log("\n문제 8: 함수 선언 방식 권장사항");
+
+      // ❌ 나쁜 예: var + 함수 표현식
+      // 호이스팅으로 인한 혼란 가능성
+      try {
+        calculator1(5, 3); // TypeError
+      } catch (e) {
+        console.log("calculator1 에러:", e.message);
+      }
+
+      var calculator1 = function (a, b) {
+        return a + b;
+      };
+
+      // ✅ 좋은 예 1: 함수 선언문
+      // 호이스팅되지만, 예측 가능한 동작
+      calculator2(5, 3); // 8 - 정상 작동
+
+      function calculator2(a, b) {
+        return console.log("calculator2 결과:", a + b);
+      }
+
+      // ✅ 좋은 예 2: const + 화살표 함수
+      // TDZ로 보호되고, 재할당 방지
+      const calculator3 = (a, b) => {
+        return console.log("calculator3 결과:", a + b);
+      };
+
+      calculator3(5, 3); // 8
+
+      // 문제 9: 호이스팅 피하기 - Best Practice
+      console.log("\n문제 9: 호이스팅 안전하게 사용하기");
+
+      // ✅ 권장: 변수와 함수를 사용하기 전에 선언
+      const userName = "김자두";
+      const userAge = 25;
+
+      const getUserInfo = () => {
+        return `${userName}님은 ${userAge}살입니다.`;
+      };
+
+      console.log(getUserInfo());
+
+      // 문제 10: 퀴즈 - 출력값 맞히기
+      console.log("\n문제 10: 출력값 예측 퀴즈");
+
+      var x = 10;
+
+      function quiz() {
+        console.log("x의 값은?", x); // 예상 답: undefined
+        var x = 20;
+        console.log("x의 값은?", x); // 예상 답: 20
+      }
+
+      quiz();
+      console.log("x의 값은?", x); // 예상 답: 10
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 호이스팅(Hoisting)이란?
+       *    - 변수/함수 선언이 스코프 최상단으로 끌어올려지는 것처럼 동작
+       *
+       * 2. var 호이스팅:
+       *    - 선언이 호이스팅되고 undefined로 초기화
+       *    - 선언 전 접근 시: undefined 반환 (에러 없음)
+       *
+       * 3. let/const 호이스팅:
+       *    - 선언은 호이스팅되지만 초기화는 안 됨
+       *    - TDZ(Temporal Dead Zone)에 빠짐
+       *    - 선언 전 접근 시: ReferenceError 발생
+       *
+       * 4. 함수 호이스팅:
+       *    - 함수 선언문: 전체가 호이스팅 (선언 전 호출 가능)
+       *    - 함수 표현식: 변수 호이스팅 규칙 적용
+       *
+       * 5. Best Practices:
+       *    ✅ const/let 사용 (var 지양)
+       *    ✅ 변수/함수를 사용하기 전에 선언
+       *    ✅ 함수는 파일 상단에 선언
+       *    ✅ const + 화살표 함수 권장
+       *    ❌ 호이스팅에 의존하는 코드 작성 지양
+       *
+       * 6. TDZ(Temporal Dead Zone):
+       *    - 스코프 시작 ~ 변수 선언까지의 구간
+       *    - 이 구간에서 변수 접근 시 ReferenceError
+       *    - let/const의 안전장치 역할
+       *
+       * 7. 스코프별 호이스팅:
+       *    - 전역 스코프: 전역 최상단으로 호이스팅
+       *    - 함수 스코프: 함수 최상단으로 호이스팅
+       *    - 블록 스코프: let/const는 블록 내에서만 유효
+       */
+    </script>
+  </body>
+</html>

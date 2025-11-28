@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Number 타입과 메소드</title>
+  </head>
+  <body>
+    <script>
+      // Number: 정수, 실수를 포함한 모든 숫자 데이터를 나타내는 원시 타입
+
+      // 1. 숫자 리터럴
+      console.log("--- 숫자 리터럴 ---");
+      const integer = 100; // 정수
+      const float = 3.14; // 실수
+      const exponential = 2.5e5; // 지수 표기법 (2.5 * 10^5)
+      console.log(`정수: ${integer}`);
+      console.log(`실수: ${float}`);
+      console.log(`지수: ${exponential}`);
+
+      // 2. 특별한 숫자 값
+      console.log("\n--- 특별한 숫자 값 ---");
+      console.log(`Infinity: ${Infinity}`);
+      console.log(`-Infinity: ${-Infinity}`);
+      console.log(`NaN: ${NaN}`); // Not a Number
+
+      // 3. Number 객체의 정적 메소드 (Static Methods)
+      console.log("\n--- Number 정적 메소드 ---");
+      const strNum = "123.45";
+      const strInvalid = "abc";
+
+      // parseInt(string, radix): 문자열을 정수로 변환. radix는 진수(기본값 10).
+      console.log(
+        `Number.parseInt('${strNum}'): ${Number.parseInt(strNum, 10)}`
+      ); // 123
+      console.log(`Number.parseInt('1011', 2): ${Number.parseInt("1011", 2)}`); // 11 (2진수)
+
+      // parseFloat(string): 문자열을 부동소수점 숫자로 변환.
+      console.log(
+        `Number.parseFloat('${strNum}'): ${Number.parseFloat(strNum)}`
+      ); // 123.45
+
+      // isNaN(value): 값이 NaN인지 확인. (Number.isNaN이 더 엄격함)
+      console.log(`isNaN('${strInvalid}'): ${isNaN(strInvalid)}`); // true (문자열을 숫자로 변환 시도 후 NaN이므로)
+      console.log(`Number.isNaN('${strInvalid}'): ${Number.isNaN(strInvalid)}`); // false (타입 변환 없이 값 자체가 NaN인지 확인)
+      console.log(`Number.isNaN(NaN): ${Number.isNaN(NaN)}`); // true
+
+      // isFinite(value): 값이 유한한 숫자인지 확인.
+      console.log(`Number.isFinite(123): ${Number.isFinite(123)}`); // true
+      console.log(`Number.isFinite(Infinity): ${Number.isFinite(Infinity)}`); // false
+
+      // isInteger(value): 값이 정수인지 확인.
+      console.log(`Number.isInteger(100): ${Number.isInteger(100)}`); // true
+      console.log(`Number.isInteger(100.0): ${Number.isInteger(100.0)}`); // true
+      console.log(`Number.isInteger(100.1): ${Number.isInteger(100.1)}`); // false
+
+      // 4. Number 인스턴스 메소드 (Instance Methods)
+      console.log("\n--- Number 인스턴스 메소드 ---");
+      const num = 12345.6789;
+
+      // toFixed(digits): 소수점 이하를 지정된 자릿수까지 반올림하여 문자열로 반환.
+      console.log(`num.toFixed(2): ${num.toFixed(2)}`); // "12345.68"
+      console.log(`num.toFixed(0): ${num.toFixed(0)}`); // "12346"
+
+      // toPrecision(precision): 지정된 전체 자릿수까지 유효하도록 반올림하여 문자열로 반환.
+      console.log(`num.toPrecision(7): ${num.toPrecision(7)}`); // "12345.68"
+      console.log(`num.toPrecision(3): ${num.toPrecision(3)}`); // "1.23e+4"
+
+      // toString(radix): 숫자를 문자열로 변환. radix로 진법을 지정할 수 있음.
+      console.log(`num.toString(): ${num.toString()}`); // "12345.6789"
+      console.log(`(255).toString(16): ${(255).toString(16)}`); // "ff" (16진수)
+      console.log(`(10).toString(2): ${(10).toString(2)}`); // "1010" (2진수)
+
+      // toLocaleString(): 숫자를 지역화된 형식의 문자열로 변환.
+      console.log(
+        `num.toLocaleString('ko-KR'): ${num.toLocaleString("ko-KR")}`
+      ); // "12,345.679"
+      console.log(
+        `num.toLocaleString('de-DE'): ${num.toLocaleString("de-DE")}`
+      ); // "12.345,679"
+
+      // 5. Math 객체 - 수학 관련 유틸리티
+      console.log("\n--- Math 객체 ---");
+      console.log(`Math.abs(-5): ${Math.abs(-5)}`); // 5 (절대값)
+      console.log(`Math.round(3.6): ${Math.round(3.6)}`); // 4 (반올림)
+      console.log(`Math.ceil(3.1): ${Math.ceil(3.1)}`); // 4 (올림)
+      console.log(`Math.floor(3.9): ${Math.floor(3.9)}`); // 3 (내림)
+      console.log(`Math.max(1, 10, -5): ${Math.max(1, 10, -5)}`); // 10 (최대값)
+      console.log(`Math.min(1, 10, -5): ${Math.min(1, 10, -5)}`); // -5 (최소값)
+      console.log(`Math.pow(2, 10): ${Math.pow(2, 10)}`); // 1024 (거듭제곱)
+      console.log(`Math.random(): ${Math.random()}`); // 0 이상 1 미만의 난수
+
+      // 1부터 10까지의 정수 난수 생성
+      const randomInt = Math.floor(Math.random() * 10) + 1;
+      console.log(`1부터 10까지의 랜덤 정수: ${randomInt}`);
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 숫자 타입 확인
+      console.log("\n문제 1: 숫자 타입과 특별한 값");
+      console.log("42의 타입:", typeof 42);
+      console.log("3.14의 타입:", typeof 3.14);
+      console.log("Infinity의 타입:", typeof Infinity);
+      console.log("NaN의 타입:", typeof NaN);
+
+      console.log("10 / 0 =", 10 / 0); // Infinity
+      console.log("0 / 0 =", 0 / 0); // NaN
+      console.log("'abc' * 2 =", "abc" * 2); // NaN
+
+      // 문제 2: 문자열을 숫자로 변환
+      console.log("\n문제 2: 문자열 → 숫자 변환");
+      const str1 = "123";
+      const str2 = "45.67";
+      const str3 = "100px";
+
+      console.log(`Number.parseInt("${str1}"):`, Number.parseInt(str1)); // 123
+      console.log(`Number.parseFloat("${str2}"):`, Number.parseFloat(str2)); // 45.67
+      console.log(`Number.parseInt("${str3}"):`, Number.parseInt(str3)); // 100 (px는 무시)
+
+      // 문제 3: NaN 체크
+      console.log("\n문제 3: NaN 체크");
+      const result1 = 100 / "test";
+      const result2 = 50 + 50;
+
+      console.log("result1:", result1, "→ isNaN:", isNaN(result1)); // true
+      console.log("result2:", result2, "→ isNaN:", isNaN(result2)); // false
+
+      // Number.isNaN이 더 엄격
+      console.log("Number.isNaN(result1):", Number.isNaN(result1)); // true
+      console.log('Number.isNaN("text"):', Number.isNaN("text")); // false (타입 변환 없음)
+
+      // 문제 4: 소수점 다루기
+      console.log("\n문제 4: 소수점 다루기");
+      const pi = 3.141592653589793;
+
+      console.log("원본:", pi);
+      console.log("toFixed(2):", pi.toFixed(2)); // "3.14"
+      console.log("toFixed(4):", pi.toFixed(4)); // "3.1416"
+      console.log("toPrecision(5):", pi.toPrecision(5)); // "3.1416"
+
+      // 문자열 → 숫자 변환
+      const priceStr = "12345.67";
+      const priceNum = parseFloat(priceStr);
+      console.log(`${priceStr} → ${priceNum.toFixed(0)}원`); // "12346원"
+
+      // 문제 5: 진법 변환
+      console.log("\n문제 5: 진법 변환");
+      const decimal = 255;
+
+      console.log("10진수:", decimal);
+      console.log("2진수:", decimal.toString(2)); // "11111111"
+      console.log("8진수:", decimal.toString(8)); // "377"
+      console.log("16진수:", decimal.toString(16)); // "ff"
+
+      // 다시 10진수로
+      console.log('parseInt("ff", 16):', parseInt("ff", 16)); // 255
+
+      // 문제 6: Math 객체 - 반올림, 올림, 내림
+      console.log("\n문제 6: 반올림, 올림, 내림");
+      const value = 3.7;
+
+      console.log("원본:", value);
+      console.log("Math.round():", Math.round(value)); // 4 (반올림)
+      console.log("Math.ceil():", Math.ceil(value)); // 4 (올림)
+      console.log("Math.floor():", Math.floor(value)); // 3 (내림)
+
+      // 음수의 경우
+      const negValue = -3.7;
+      console.log("\n음수:", negValue);
+      console.log("Math.round():", Math.round(negValue)); // -4
+      console.log("Math.ceil():", Math.ceil(negValue)); // -3 (0에 가까운 방향)
+      console.log("Math.floor():", Math.floor(negValue)); // -4 (작은 방향)
+
+      // 문제 7: 최대/최소값
+      console.log("\n문제 7: 최대/최소값");
+      const scores = [85, 92, 78, 95, 88];
+
+      const maxScore = Math.max(...scores);
+      const minScore = Math.min(...scores);
+
+      console.log("점수:", scores);
+      console.log("최고 점수:", maxScore); // 95
+      console.log("최저 점수:", minScore); // 78
+
+      // 문제 8: 거듭제곱과 제곱근
+      console.log("\n문제 8: 거듭제곱과 제곱근");
+      console.log("Math.pow(2, 10):", Math.pow(2, 10)); // 1024
+      console.log("2 ** 10:", 2 ** 10); // 1024 (ES7+)
+
+      console.log("Math.sqrt(16):", Math.sqrt(16)); // 4 (제곱근)
+      console.log("Math.sqrt(2):", Math.sqrt(2)); // 1.414...
+
+      // 문제 9: 난수 생성
+      console.log("\n문제 9: 난수 생성");
+
+      // 0 이상 1 미만
+      console.log("Math.random():", Math.random());
+
+      // 1~100 사이의 정수
+      const random1to100 = Math.floor(Math.random() * 100) + 1;
+      console.log("1~100 사이 정수:", random1to100);
+
+      // 10~20 사이의 정수
+      const random10to20 = Math.floor(Math.random() * 11) + 10;
+      console.log("10~20 사이 정수:", random10to20);
+
+      // 문제 10: 실전 예제 - 가격 계산
+      console.log("\n문제 10: 가격 계산");
+
+      const productPrice = 12345.6789;
+      const quantity = 3;
+
+      // 단가
+      const formattedPrice = productPrice.toFixed(2);
+      console.log(`단가: ${formattedPrice}원`);
+
+      // 총액
+      const total = productPrice * quantity;
+      console.log(`총액: ${total.toFixed(2)}원`);
+
+      // 지역화된 형식
+      console.log(`총액 (한국 형식): ${total.toLocaleString("ko-KR")}원`);
+
+      // 할인 계산 (15% 할인)
+      const discount = total * 0.15;
+      const finalPrice = total - discount;
+      console.log(`할인액: ${discount.toFixed(2)}원`);
+      console.log(`최종 금액: ${Math.round(finalPrice)}원`);
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 특별한 숫자값:
+       *    - Infinity: 무한대
+       *    - NaN: 숫자가 아님 (Not a Number)
+       *
+       * 2. 문자열 → 숫자 변환:
+       *    - Number.parseInt(): 정수 변환
+       *    - Number.parseFloat(): 실수 변환
+       *
+       * 3. NaN 체크:
+       *    - isNaN(): 타입 변환 후 체크
+       *    - Number.isNaN(): 엄격한 체크 (권장)
+       *
+       * 4. 소수점 다루기:
+       *    - toFixed(n): 소수점 n자리까지
+       *    - toPrecision(n): 전체 n자리까지
+       *
+       * 5. Math 객체 주요 메소드:
+       *    - Math.round(), ceil(), floor(): 반올림
+       *    - Math.max(), min(): 최대/최소
+       *    - Math.pow(), sqrt(): 거듭제곱/제곱근
+       *    - Math.random(): 난수 (0~1)
+       *    - Math.abs(): 절대값
+       *
+       * 6. 진법 변환:
+       *    - toString(radix): 10진수 → n진수
+       *    - parseInt(str, radix): n진수 → 10진수
+       */
+    </script>
+  </body>
+</html>

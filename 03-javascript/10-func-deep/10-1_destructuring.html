@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>함수 아규먼트와 구조분해할당</title>
+  </head>
+  <body>
+    <script>
+      // 구조분해할당을 사용하지 않은 경우
+      function displayPersonOld(person) {
+        const name = person.name;
+        const age = person.age;
+        console.log(`이름: ${name}, 나이: ${age}`);
+      }
+
+      // 구조분해할당을 사용한 경우
+      function displayPersonNew({ name, age }) {
+        console.log(`이름: ${name}, 나이: ${age}`);
+      }
+
+      // 기본값을 할당한 경우
+      function displayPersonWithDefault({ name = "Anonymous", age = 0 }) {
+        console.log(`이름: ${name}, 나이: ${age}`);
+      }
+
+      const person1 = {
+        name: "홍길동",
+        age: 30,
+      };
+
+      const person2 = {
+        name: "이순신",
+      };
+
+      console.log("--- 일반적인 방법 ---");
+      displayPersonOld(person1);
+
+      console.log("\n--- 구조 분해 할당 사용 ---");
+      displayPersonNew(person1);
+
+      console.log("\n--- 기본값 할당 사용 (age가 없는 경우) ---");
+      displayPersonWithDefault(person2);
+
+      console.log("\n--- 기본값 할당 사용 (빈 객체를 넘기는 경우) ---");
+      displayPersonWithDefault({});
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 기본 매개변수 구조 분해
+      console.log("\n문제 1: 기본 구조 분해");
+      function printBook({ title, author, year }) {
+        console.log(`제목: ${title}`);
+        console.log(`저자: ${author}`);
+        console.log(`출판년도: ${year}`);
+      }
+
+      printBook({ title: "자바스크립트", author: "김철수", year: 2024 });
+
+      // 문제 2: 기본값 설정
+      console.log("\n문제 2: 기본값 설정");
+      function createUser({ username, email, role = "user" }) {
+        console.log(`사용자명: ${username}`);
+        console.log(`이메일: ${email}`);
+        console.log(`역할: ${role}`);
+      }
+
+      createUser({ username: "jadu", email: "jadu@example.com" });
+      createUser({ username: "admin", email: "admin@example.com", role: "admin" });
+
+      // 문제 3: 중첩 구조 분해
+      console.log("\n문제 3: 중첩 구조");
+      function printAddress({ name, address: { city, zipcode } }) {
+        console.log(`${name}님의 주소: ${city} (우편번호: ${zipcode})`);
+      }
+
+      printAddress({
+        name: "홍길동",
+        address: { city: "서울", zipcode: "12345" }
+      });
+
+      /*
+       * 핵심 정리:
+       * - 매개변수 구조 분해로 코드 간결화
+       * - 기본값으로 undefined 방지
+       * - 중첩 구조도 분해 가능
+       */
+    </script>
+  </body>
+</html>

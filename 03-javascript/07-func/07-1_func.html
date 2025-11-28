@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 함수(Function)</title>
+  </head>
+  <body>
+    <script>
+      // 함수(Function): 특정 작업을 수행하기 위한 코드의 집합입니다.
+      // 코드를 재사용하고, 프로그램을 모듈화하여 구조적으로 만드는 데 사용됩니다.
+
+      // 1. 함수 선언문 (Function Declaration)
+      // - function 키워드로 정의합니다.
+      // - 호이스팅(hoisting)의 대상이 되어, 선언 위치와 관계없이 코드 내 어디서든 호출할 수 있습니다.
+      console.log("--- 함수 선언문 ---");
+      const result1 = add(10, 20);
+      console.log(`add(10, 20) = ${result1}`);
+
+      function add(a, b) {
+        // a, b는 매개변수(parameter)
+        return a + b;
+      }
+
+      // 2. 함수 표현식 (Function Expression)
+      // - 변수에 익명 함수(anonymous function)를 할당하는 형태입니다.
+      // - 변수 호이스팅 규칙을 따르므로, 선언 이전에 호출할 수 없습니다. (TDZ)
+      console.log("\n--- 함수 표현식 ---");
+      // console.log(subtract(20, 10)); // ReferenceError: Cannot access 'subtract' before initialization
+
+      const subtract = function (a, b) {
+        return a - b;
+      };
+      const result2 = subtract(20, 10); // 20, 10은 인수(argument)
+      console.log(`subtract(20, 10) = ${result2}`);
+
+      // 3. 화살표 함수 (Arrow Function, ES6+)
+      // - function 키워드 대신 화살표(=>)를 사용하여 함수를 간결하게 표현합니다.
+      // - 자체적인 'this'를 갖지 않고, 상위 스코프의 'this'를 그대로 물려받습니다(lexical this).
+      console.log("\n--- 화살표 함수 ---");
+
+      const multiply = (a, b) => {
+        return a * b;
+      };
+      console.log(`multiply(5, 4) = ${multiply(5, 4)}`);
+
+      // 코드 블록이 한 줄의 return 문으로만 구성된 경우, 중괄호와 return 키워드 생략 가능
+      const divide = (a, b) => a / b;
+      console.log(`divide(10, 2) = ${divide(10, 2)}`);
+
+      // 매개변수가 하나인 경우, 소괄호 생략 가능
+      const square = (x) => x * x;
+      console.log(`square(7) = ${square(7)}`);
+
+      // 4. 매개변수(Parameters)와 인수(Arguments)
+      console.log("\n--- 매개변수와 인수 ---");
+
+      // 기본값 매개변수 (Default Parameters, ES6+)
+      function greet(name = "Guest") {
+        console.log(`안녕하세요, ${name}님!`);
+      }
+      greet("홍길동"); // 인수가 있을 때
+      greet(); // 인수가 없을 때 기본값 사용
+
+      // 나머지 매개변수 (Rest Parameters, ES6+)
+      // 여러 개의 인수를 배열로 모아서 받을 수 있습니다.
+      function sumAll(...numbers) {
+        return numbers.reduce((acc, current) => acc + current, 0);
+      }
+      console.log(`sumAll(1, 2, 3, 4, 5) = ${sumAll(1, 2, 3, 4, 5)}`);
+
+      // 5. 즉시 실행 함수 표현식 (IIFE, Immediately Invoked Function Expression)
+      // - 함수를 정의하자마자 즉시 호출하는 방법입니다.
+      // - 전역 스코프를 오염시키지 않고, 변수를 캡슐화하여 private 스코프를 만드는 데 사용됩니다.
+      console.log("\n--- IIFE ---");
+      (function () {
+        const privateVar = "이 변수는 외부에서 접근할 수 없습니다.";
+        console.log("IIFE가 실행되었습니다.");
+        console.log(privateVar);
+      })();
+
+      // console.log(privateVar); // ReferenceError: privateVar is not defined
+
+      // ===============================================
+      // 실습 문제
+      // ===============================================
+      console.log("\n--- 실습 문제 ---");
+
+      // 문제 1: 함수 선언문
+      console.log("\n문제 1: 함수 선언문");
+      
+      function sayHello(name) {
+        return `안녕하세요, ${name}님!`;
+      }
+
+      console.log(sayHello("김자두"));
+      console.log(sayHello("이몽룡"));
+
+      // 문제 2: 함수 표현식
+      console.log("\n문제 2: 함수 표현식");
+      
+      const getSum = function(a, b) {
+        return a + b;
+      };
+
+      console.log(`3 + 5 = ${getSum(3, 5)}`);
+      console.log(`10 + 20 = ${getSum(10, 20)}`);
+
+      // 문제 3: 화살표 함수 - 기본
+      console.log("\n문제 3: 화살표 함수");
+      
+      const double = (n) => n * 2;
+      const triple = (n) => n * 3;
+
+      console.log(`double(5) = ${double(5)}`); // 10
+      console.log(`triple(5) = ${triple(5)}`); // 15
+
+      // 문제 4: 화살표 함수 - 여러 줄
+      console.log("\n문제 4: 화살표 함수 (블록)");
+      
+      const getGrade = (score) => {
+        if (score >= 90) return "A";
+        if (score >= 80) return "B";
+        if (score >= 70) return "C";
+        if (score >= 60) return "D";
+        return "F";
+      };
+
+      console.log(`85점 → ${getGrade(85)}`);
+      console.log(`92점 → ${getGrade(92)}`);
+
+      // 문제 5: 기본 매개변수
+      console.log("\n문제 5: 기본 매개변수");
+      
+      function introduce(name = "익명", age = 0) {
+        return `이름: ${name}, 나이: ${age}세`;
+      }
+
+      console.log(introduce("김철수", 25));
+      console.log(introduce("이영희"));
+      console.log(introduce());
+
+      // 문제 6: 나머지 매개변수
+      console.log("\n문제 6: 나머지 매개변수");
+      
+      function calculateAverage(...numbers) {
+        if (numbers.length === 0) return 0;
+        const sum = numbers.reduce((acc, num) => acc + num, 0);
+        return sum / numbers.length;
+      }
+
+      console.log(`평균(10, 20, 30): ${calculateAverage(10, 20, 30)}`);
+      console.log(`평균(5, 10, 15, 20, 25): ${calculateAverage(5, 10, 15, 20, 25)}`);
+
+      // 문제 7: 반환값
+      console.log("\n문제 7: 반환값");
+      
+      function findMax(arr) {
+        if (arr.length === 0) return null;
+        return Math.max(...arr);
+      }
+
+      function findMin(arr) {
+        if (arr.length === 0) return null;
+        return Math.min(...arr);
+      }
+
+      const nums = [15, 42, 8, 23, 56];
+      console.log(`배열: ${nums}`);
+      console.log(`최댓값: ${findMax(nums)}`);
+      console.log(`최솟값: ${findMin(nums)}`);
+
+      // 문제 8: IIFE (즉시 실행 함수)
+      console.log("\n문제 8: IIFE");
+      
+      (function() {
+        const secret = "비밀 메시지";
+        console.log("IIFE 실행:", secret);
+      })();
+
+      // 값을 반환하는 IIFE
+      const result = (function(a, b) {
+        return a + b;
+      })(100, 200);
+      
+      console.log("IIFE 반환값:", result);
+
+      // 문제 9: 실전 예제 - 할인 계산기
+      console.log("\n문제 9: 할인 계산기");
+      
+      function applyDiscount(price, discountRate = 0.1) {
+        const discount = price * discountRate;
+        const finalPrice = price - discount;
+        return {
+          originalPrice: price,
+          discount: discount,
+          finalPrice: finalPrice
+        };
+      }
+
+      const item1 = applyDiscount(50000, 0.2);
+      console.log(`원가 ${item1.originalPrice}원 → 할인 ${item1.discount}원 → 최종 ${item1.finalPrice}원`);
+
+      const item2 = applyDiscount(30000);
+      console.log(`원가 ${item2.originalPrice}원 → 할인 ${item2.discount}원 → 최종 ${item2.finalPrice}원`);
+
+      // 문제 10: 실전 예제 - 문자열 처리
+      console.log("\n문제 10: 문자열 처리");
+      
+      const capitalize = (str) => {
+        if (!str) return "";
+        return str[0].toUpperCase() + str.slice(1).toLowerCase();
+      };
+
+      const reverseString = (str) => {
+        return str.split("").reverse().join("");
+      };
+
+      console.log(capitalize("hello")); // "Hello"
+      console.log(capitalize("WORLD")); // "World"
+      console.log(reverseString("JavaScript")); // "tpircSavaJ"
+
+      // 문제 11: 고차 함수 (Higher-Order Function)
+      console.log("\n문제 11: 고차 함수");
+      
+      // 함수를 인수로 받는 함수
+      function repeat(n, action) {
+        for (let i = 0; i < n; i++) {
+          action(i);
+        }
+      }
+
+      repeat(3, (index) => {
+        console.log(`${index + 1}번째 실행`);
+      });
+
+      // 함수를 반환하는 함수
+      function createMultiplier(factor) {
+        return (number) => number * factor;
+      }
+
+      const double2 = createMultiplier(2);
+      const triple2 = createMultiplier(3);
+
+      console.log(`double2(5) = ${double2(5)}`); // 10
+      console.log(`triple2(5) = ${triple2(5)}`); // 15
+
+      /*
+       * 핵심 정리:
+       *
+       * 1. 함수 선언문:
+       *    function name(params) { ... }
+       *    - 호이스팅됨 (선언 전 호출 가능)
+       *
+       * 2. 함수 표현식:
+       *    const name = function(params) { ... };
+       *    - 호이스팅 안 됨
+       *    - 변수처럼 취급
+       *
+       * 3. 화살표 함수:
+       *    const name = (params) => { ... }
+       *    const name = param => expression
+       *    - 간결한 문법
+       *    - this 바인딩 다름
+       *
+       * 4. 매개변수:
+       *    - 기본값: param = defaultValue
+       *    - 나머지: ...params (배열로 수집)
+       *
+       * 5. IIFE:
+       *    (function() { ... })()
+       *    - 즉시 실행
+       *    - 스코프 캡슐화
+       *
+       * 6. 반환값:
+       *    - return으로 값 반환
+       *    - return 없으면 undefined
+       *
+       * 7. 고차 함수:
+       *    - 함수를 인수로 받기
+       *    - 함수를 반환하기
+       *
+       * 8. 활용:
+       *    - 코드 재사용
+       *    - 모듈화
+       *    - 추상화
+       *    - 콜백 패턴
+       */
+    </script>
+  </body>
+</html>
